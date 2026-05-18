@@ -95,4 +95,5 @@ public class UofUStudent {
 			" (u" + String.format("%07d", this.uNID) + ")"
 		);
 	}
+
 }

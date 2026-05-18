@@ -6,6 +6,8 @@ import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import org.hamcrest.core.IsNull;
+
 /**
  * This Java class represents an unordered collection of University of Utah students enrolled in CS 2420.
  * 
@@ -13,7 +15,7 @@ import java.util.Scanner;
  *       be confused with the Java term class, which is a blueprint for making objects.
  * 
  * @author CS 2420 course staff and ??
- * @version 2025-05-15
+ * @version 2026-05-18
  */
 public class CS2420Class {
 
@@ -34,7 +36,10 @@ public class CS2420Class {
 	 *         false if the student was not added because they already exist in the collection
 	 */
 	public boolean addStudent(CS2420Student student) {
-		// TODO -- do not return false unless appropriate
+		if (this.lookup(student.getUNID()) == null) {
+			this.studentList.add(student);
+			return true;
+		}
 		return false;
 	}
 	
@@ -45,7 +50,11 @@ public class CS2420Class {
 	 * @return the CS 2420 student with the given uNID, or null if no such student exists in the collection
 	 */
 	public CS2420Student lookup(int uNID) {
-		// TODO -- do not return null, unless appropriate
+		for (CS2420Student student: studentList) {
+			if (student.getUNID() == uNID) {
+				return student;
+			}
+		}
 		return null;
 	}
 	
@@ -57,8 +66,13 @@ public class CS2420Class {
 	 * 	     or an empty list if no such students exist in the collection
 	 */
 	public ArrayList<CS2420Student> lookup(EmailAddress contactInfo) {
-		// TODO -- do not return null
-		return null;
+		ArrayList<CS2420Student> matchingStudents = new ArrayList<CS2420Student>();
+		for (CS2420Student student : this.studentList) {
+			if (student.getContactInfo().equals(contactInfo)) {
+				matchingStudents.add(student);
+			}
+		}
+		return matchingStudents;
 	}
 	
 	/**
@@ -72,7 +86,11 @@ public class CS2420Class {
 	 * @param category - the category in which to add the score
 	 */
 	public void addScore(int uNID, double score, String category) {
-		// TODO
+		if(this.lookup(uNID) == null) {
+			return; 
+		}
+		CS2420Student matchingStudent = this.lookup(uNID);
+		matchingStudent.addScore(score, category);
 	}
 	
 	/**
@@ -81,8 +99,16 @@ public class CS2420Class {
 	 * @return the average score, or 0 if there are no students in the collection
 	 */
 	public double computeClassAverage() {
-		// TODO -- do not return 0, unless appropriate
-		return 0;
+		double classAverage = 0.0;
+		for (CS2420Student student : this.studentList) {
+			classAverage += student.computeFinalScore();
+		}
+		if(classAverage == 0) {
+			return 0; 
+		}
+		
+		return classAverage/this.studentList.size();
+		
 	}
 	
 	/**
@@ -91,8 +117,13 @@ public class CS2420Class {
 	 * @return the duplicate-free list of contact information, in any order
 	 */
 	public ArrayList<EmailAddress> getContactList() {
-		// TODO -- do not return null
-		return null;
+		ArrayList<EmailAddress> studentContactList = new ArrayList<EmailAddress>();
+		for(CS2420Student student : this.studentList) {
+			if (!(this.studentList.contains(student.getContactInfo()))){
+				studentContactList.add(student.getContactInfo());
+			}
+		}
+		return studentContactList;
 	}
 	
 	/**
