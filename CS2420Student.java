@@ -4,16 +4,11 @@ import java.util.ArrayList;
 
 public class CS2420Student extends UofUStudent {
 
-	private String firstName;
-	private String lastName;
-	private int uNID;
 	private EmailAddress contactInfo;
 	private ArrayList<Double> exams = new ArrayList<Double>();
 	private ArrayList<Double> quizzes = new ArrayList<Double>();
 	private ArrayList<Double> assignments = new ArrayList<Double>();
 	private ArrayList<Double> labs = new ArrayList<Double>();
-	
-
 
 	enum AssignmentCategory {
 		EXAM, QUIZ, ASSIGNMENT, LAB
@@ -27,27 +22,30 @@ public class CS2420Student extends UofUStudent {
 
 	public void addScore(double score, String category) {
 
-		AssignmentCategory type = AssignmentCategory.valueOf(category.toUpperCase());
+		try {
+			AssignmentCategory type = AssignmentCategory.valueOf(category.toUpperCase());
 
-		switch (type) {
-		case EXAM:
-			exams.add(score);
-			break;
-		case QUIZ:
-			quizzes.add(score);
-			break;
-		case ASSIGNMENT:
-			assignments.add(score);
-			break;
-		case LAB:
-			labs.add(score);
-			break;
-		default:
-			break;
+			switch (type) {
+			case EXAM:
+				exams.add(score);
+				break;
+
+			case QUIZ:
+				quizzes.add(score);
+				break;
+
+			case ASSIGNMENT:
+				assignments.add(score);
+				break;
+
+			case LAB:
+				labs.add(score);
+				break;
+			}
+		} catch (IllegalArgumentException e) {
+			return;
 		}
 
-		
-		
 	}
 
 	public double computeFinalScore() {
@@ -68,14 +66,12 @@ public class CS2420Student extends UofUStudent {
 		}
 
 		avgExam = avgExam / exams.size();
-		
 
 		for (int i = 0; i < quizzes.size(); i++) {
 			avgQuiz += quizzes.get(i);
 		}
 
 		avgQuiz = avgQuiz / quizzes.size();
-		
 
 		for (int i = 0; i < assignments.size(); i++) {
 			avgAssignment += assignments.get(i);
@@ -89,7 +85,6 @@ public class CS2420Student extends UofUStudent {
 
 		avgLabs = avgLabs / labs.size();
 
-
 		finalScore = ((avgExam * .55) + (avgAssignment * .3) + (avgLabs * .075) + (avgQuiz * .075));
 
 		return finalScore;
@@ -99,7 +94,7 @@ public class CS2420Student extends UofUStudent {
 	public String computeFinalGrade() {
 		double studentScore = computeFinalScore();
 		String finalGrade = "N/A";
-		
+
 		if (exams.size() == 0 || quizzes.size() == 0 || assignments.size() == 0 || labs.size() == 0) {
 			return finalGrade;
 		}
@@ -137,10 +132,8 @@ public class CS2420Student extends UofUStudent {
 	}
 
 	public EmailAddress getContactInfo() {
-		return contactInfo;
+		return this.contactInfo;
 
 	}
-
-	
 
 }
