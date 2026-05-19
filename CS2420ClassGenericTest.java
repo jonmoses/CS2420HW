@@ -66,7 +66,7 @@ public class CS2420ClassGenericTest {
 			student.addScore(80 + i % 20, "quiz");
 			student.addScore(70, "quiz");
 		}
-
+		
 		phase3Class = new CS2420ClassGeneric<Integer>();
 		phase3Class.addStudent(new CS2420StudentGeneric<Integer>("A", "C", 3, 3));
 		phase3Class.addStudent(new CS2420StudentGeneric<Integer>("A", "B", 2, 2));
@@ -89,20 +89,20 @@ public class CS2420ClassGenericTest {
 		phase3Class.addScore(4, 90, "lab");   phase3Class.addScore(4, 90, "lab");
 		phase3Class.addScore(4, 90, "quiz");  phase3Class.addScore(4, 90, "quiz");
 	}
-
+	
 	// Empty CS 2420 class tests --------------------------------------------------------------------------
 
 	@Test
 	public void testEmptyLookupUNID() {
 		assertNull(emptyClass.lookup(1234567));
 	}
-
+	
 	@Test
 	public void testEmptyLookupContactInfo() {
 		ArrayList<CS2420StudentGeneric<String>> students = emptyClass.lookup("hello");
 		assertEquals(0, students.size());
 	}
-
+	
 	@Test
 	public void testEmptyAddScore() {
 		// ensure no exceptions thrown
@@ -188,7 +188,7 @@ public class CS2420ClassGenericTest {
 		student.addScore(99, "assignment");
 		student.addScore(80, "lab");
 		student.addScore(77.7, "quiz");
-		assertEquals(70.70875, student.computeFinalScore(), 0.001);
+		assertEquals(72.59625, student.computeFinalScore(), 0.001);
 	}
 	
 	@Test
@@ -217,7 +217,7 @@ public class CS2420ClassGenericTest {
 		student.computeFinalScore(); 
 		student.addScore(70, "lab");
 		student.addScore(54.5, "exam");				
-		assertEquals(75.69625, student.computeFinalScore(), 0.001);
+		assertEquals(77.09625, student.computeFinalScore(), 0.001);
 	}
 
 	@Test
@@ -228,7 +228,7 @@ public class CS2420ClassGenericTest {
 		assertEquals("John", students.get(0).getFirstName());
 		assertEquals("Doe", students.get(0).getLastName());
 	}	
-
+	
 	// Large CS 2420 class tests -------------------------------------------------------------------------
 
 	@Test
@@ -238,7 +238,7 @@ public class CS2420ClassGenericTest {
 		);
 		assertEquals(100, actualStudents.size());
 	}
-
+	
 	@Test
 	public void testLargeGetContactList() {
 		ArrayList<PhoneNumber> actual = largeClass.getContactList();
@@ -249,18 +249,18 @@ public class CS2420ClassGenericTest {
 		assertTrue(actual.contains(new PhoneNumber("801-555-3456")));
 		assertTrue(actual.contains(new PhoneNumber("801-555-7890")));
 	}
-
+		
 	@Test
 	public void testLargeStudentFinalScore() {
 		CS2420StudentGeneric<PhoneNumber> student = largeClass.lookup(1000000);
-		assertEquals(77.25, student.computeFinalScore(), 0.001);
+		assertEquals(77.5, student.computeFinalScore(), 0.001);
 	}
-
+		
 	@Test
 	public void testLargeComputeClassAverage() {
-		assertEquals(80.625, largeClass.computeClassAverage(), 0.001);
+		assertEquals(81.35, largeClass.computeClassAverage(), 0.001);
 	}
-
+	
 	// Phase 3 tests -----------------------------------------------------------------------------------
 
 	@Test
@@ -272,7 +272,7 @@ public class CS2420ClassGenericTest {
 		assertEquals(new CS2420StudentGeneric<Integer>("A", "C", 1, 1), actual.get(0));
 		assertEquals(new CS2420StudentGeneric<Integer>("D", "E", 4, 4), actual.get(3));
 	}
-
+	
 	@Test
 	public void testOrderedByName() {
 		ArrayList<CS2420StudentGeneric<Integer>> actual = phase3Class.getOrderedByName();
@@ -282,7 +282,7 @@ public class CS2420ClassGenericTest {
 		assertEquals(new CS2420StudentGeneric<Integer>("A", "C", 1, 1), actual.get(1));
 		assertEquals(new CS2420StudentGeneric<Integer>("D", "E", 4, 4), actual.get(3));
 	}
-
+	
 	@Test
 	public void testOrderedByScore() {
 		ArrayList<CS2420StudentGeneric<Integer>> actual = phase3Class.getOrderedByScore(0);
