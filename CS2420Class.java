@@ -119,7 +119,7 @@ public class CS2420Class {
 	public ArrayList<EmailAddress> getContactList() {
 		ArrayList<EmailAddress> studentContactList = new ArrayList<EmailAddress>();
 		for(CS2420Student student : this.studentList) {
-			if (!(this.studentList.contains(student.getContactInfo()))){
+			if (!(studentContactList.contains(student.getContactInfo()))){
 				studentContactList.add(student.getContactInfo());
 			}
 		}

@@ -3,7 +3,6 @@ package assign02;
 import java.util.ArrayList;
 
 public class CS2420Student extends UofUStudent {
-
 	private String firstName;
 	private String lastName;
 	private int uNID;
