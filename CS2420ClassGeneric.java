@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Scanner;
 
-import org.hamcrest.core.IsNull;
-
 /**
  * This Java class represents an unordered collection of University of Utah
  * students enrolled in CS 2420.
@@ -17,7 +15,7 @@ import org.hamcrest.core.IsNull;
  * students and should not be confused with the Java term class, which is a
  * blueprint for making objects.
  * 
- * @author CS 2420 course staff and ??
+ * @author CS 2420 course staff and Jonathan Moses, Jaron Burton
  * @version 2026-05-18
  */
 public class CS2420ClassGeneric<Type> {
@@ -68,8 +66,7 @@ public class CS2420ClassGeneric<Type> {
 	 * 
 	 * @param contactInfo - contact information of student(s) to be retrieved
 	 * @return a list of the CS 2420 student(s) with the given contact information
-	 *         (in any order), or an empty list if no such students exist in the
-	 *         collection
+	 *         or an empty list if no such students exist in the collection
 	 */
 	public ArrayList<CS2420StudentGeneric<Type>> lookup(Type contactInfo) {
 		ArrayList<CS2420StudentGeneric<Type>> matchingStudents = new ArrayList<CS2420StudentGeneric<Type>>();
@@ -91,7 +88,7 @@ public class CS2420ClassGeneric<Type> {
 	 * 
 	 * @param uNID     - uNID of student whose score is to be added
 	 * @param score    - the score to be added
-	 * @param category - the category in which to add the score
+	 * @param category - the category to add the score
 	 */
 	public void addScore(int uNID, double score, String category) {
 		if (this.lookup(uNID) == null) {
@@ -123,7 +120,7 @@ public class CS2420ClassGeneric<Type> {
 	 * Creates a list of contact information for all CS 2420 students in the
 	 * collection.
 	 *
-	 * @return the duplicate-free list of contact information, in any order
+	 * @return the duplicate-free list of contact informationdd
 	 */
 	public ArrayList<Type> getContactList() {
 		ArrayList<Type> studentContactList = new ArrayList<Type>();
@@ -176,9 +173,9 @@ public class CS2420ClassGeneric<Type> {
 			if (student.computeFinalScore() >= cutoffScore) {
 				studentListCopy.add(student);
 			}
-		
+
 		sort(studentListCopy, new OrderByScore());
-		
+
 		return studentListCopy;
 	}
 
@@ -223,6 +220,10 @@ public class CS2420ClassGeneric<Type> {
 	 */
 	protected class OrderByName implements Comparator<CS2420StudentGeneric<Type>> {
 
+		/**
+		 * Compares two students by last name, then first name (lexicographically), then
+		 * uNID as a final tie-breaker.
+		 */
 		@Override
 		public int compare(CS2420StudentGeneric<Type> o1, CS2420StudentGeneric<Type> o2) {
 
@@ -239,28 +240,31 @@ public class CS2420ClassGeneric<Type> {
 
 	/**
 	 * Comparator that defines an ordering among CS 2420 students using their
-	 * scores. Compares by scores, then UNID (if scores are the same),
-	 * uNIDs are guaranteed to be unique.
+	 * scores. Compares by scores, then UNID (if scores are the same), uNIDs are
+	 * guaranteed to be unique.
 	 */
 	protected class OrderByScore implements Comparator<CS2420StudentGeneric<Type>> {
 
+		/**
+		 * Compares two students by their computed final scores in descending order,
+		 * breaking ties with uNIDs in ascending order.
+		 */
 		@Override
 		public int compare(CS2420StudentGeneric<Type> o1, CS2420StudentGeneric<Type> o2) {
 			if (o1.computeFinalScore() - o2.computeFinalScore() > 0) {
 				return -1;
 			}
 			if (o1.computeFinalScore() - o2.computeFinalScore() == 0) {
-				if (o1.getUNID()-o2.getUNID() > 0) {
+				if (o1.getUNID() - o2.getUNID() > 0) {
 					return 1;
 				}
-				if (o1.getUNID()-o2.getUNID() == 0) {
+				if (o1.getUNID() - o2.getUNID() == 0) {
 					return 0;
 				}
 				return -1;
 
 			}
 			return 1;
-
 		}
 
 	}

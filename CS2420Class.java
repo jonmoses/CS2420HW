@@ -14,7 +14,7 @@ import org.hamcrest.core.IsNull;
  * NOTE: The word "Class" in the name of this Java class means a collection of students and should not 
  *       be confused with the Java term class, which is a blueprint for making objects.
  * 
- * @author CS 2420 course staff and ??
+ * @author CS 2420 course staff and Jonathan Moses, Jaron Burton
  * @version 2026-05-18
  */
 public class CS2420Class {
@@ -37,7 +37,7 @@ public class CS2420Class {
 	 */
 	public boolean addStudent(CS2420Student student) {
 		if (this.lookup(student.getUNID()) == null) {
-			this.studentList.add(student);
+			this.studentList.add(student); 
 			return true;
 		}
 		return false;

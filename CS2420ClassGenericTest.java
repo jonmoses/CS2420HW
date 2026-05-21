@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 /**
  * This class contains tests for CS2420ClassGeneric.
  * 
- * @author CS 2420 course staff and ??
- * @version 2025-05-15
+ * @author CS 2420 course staff and Jonathan Moses, Jaron Burton
+ * @version 2026-05-18
  */
 public class CS2420ClassGenericTest {
 
@@ -296,6 +296,56 @@ public class CS2420ClassGenericTest {
 	public void testOrderedByScoreSmallClass() {
 		ArrayList<CS2420StudentGeneric<MailingAddress>> orderedVerySmallClass = verySmallClass.getOrderedByScore(0);
 		
+	}
+	
+	@Test
+	public void testOrderedByNameTieBreak() {
+	    CS2420ClassGeneric<Integer> c = new CS2420ClassGeneric<>();
+	    
+	    c.addStudent(new CS2420StudentGeneric<>("John", "Smith", 5, 1));
+	    c.addStudent(new CS2420StudentGeneric<>("John", "Smith", 2, 2));
+	    
+	    ArrayList<CS2420StudentGeneric<Integer>> result = c.getOrderedByName();
+	    
+	    assertEquals(2, result.get(0).getUNID());
+	    assertEquals(5, result.get(1).getUNID());
+	}
+
+	@Test
+	public void testOrderedByScoreTieBreak() {
+	    CS2420ClassGeneric<Integer> c = new CS2420ClassGeneric<>();
+	    CS2420StudentGeneric<Integer> s1 = new CS2420StudentGeneric<>("A", "A", 1, 1);
+	    CS2420StudentGeneric<Integer> s2 = new CS2420StudentGeneric<>("B", "B", 2, 2);
+	    
+	    for (CS2420StudentGeneric<Integer> s : new CS2420StudentGeneric[]{s1, s2}) {
+	        s.addScore(80, "assignment");
+	        s.addScore(80, "exam");
+	        s.addScore(80, "lab");
+	        s.addScore(80, "quiz");
+	        c.addStudent(s);
+	    }
+	    
+	    ArrayList<CS2420StudentGeneric<Integer>> result = c.getOrderedByScore(0);
+	    
+	    assertEquals(1, result.get(0).getUNID());
+	    assertEquals(2, result.get(1).getUNID());
+	}
+
+	@Test
+	public void testInvalidCategoryGeneric() {
+	    assertDoesNotThrow(() -> {
+	        phase3Class.addScore(1, 100, "banana");
+	    });
+	}
+
+	@Test
+	public void testDuplicateContactRemovalGeneric() {
+	    CS2420ClassGeneric<Integer> c = new CS2420ClassGeneric<>();
+	    
+	    c.addStudent(new CS2420StudentGeneric<>("A", "A", 1, 5));
+	    c.addStudent(new CS2420StudentGeneric<>("B", "B", 2, 5));
+	    
+	    assertEquals(1, c.getContactList().size());
 	}
 	
 }

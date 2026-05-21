@@ -11,12 +11,46 @@ import java.util.Random;
 /**
  * This class contains tests for CS2420Class.
  * 
- * @author CS 2420 course staff and ??
- * @version 2025-05-15
+ * @author CS 2420 course staff and Jonathan Moses, Jaron Burton
+ * @version 2026-05-18
  */
 public class CS2420ClassTest {
 
     private CS2420Class emptyClass, verySmallClass, smallClass, largeUniformClass;
+    
+    /**
+     * helper method to generate random scores for veryLargeClass
+     * @return a double between 50.0 and 100.0
+     */
+    private double generateScore() {
+    	return 50.0 + (50 * Math.random()); 
+    }
+    
+    /**
+     * Helper method that sets up a very large class. Scores are randomly generated. 
+     * Names are randomly generated. 
+     *
+     * @return a fully populated CS2420Class
+     */
+    private CS2420Class veryLargeClassSetup() {
+    	String[] firstNameArray = {"Jon", "Jane", "Albert", "Jaron", "Jeff", "Annie" };
+    	String[] lastNameArray = { "Deer", "Doe", "Wilson", "Williams", "Alfred", "Jefferson"};
+    	String[] categories = { "assignment", "exam", "lab", "quiz" };
+
+    	CS2420Class veryLargeClass = new CS2420Class();
+    	for (int i = 0; i < 100; i++) {
+    		String firstName = firstNameArray[(int) (Math.random() * firstNameArray.length)];
+    		String lastName = lastNameArray[(int) (Math.random() * lastNameArray.length)];
+    		int uNID = 1000000 + i;
+    		EmailAddress email = new EmailAddress(firstName.toLowerCase() + i, "gmail.com");
+    		CS2420Student student = new CS2420Student(firstName, lastName, uNID, email);
+    		for (String category : categories) {
+    			student.addScore(generateScore(), category);
+    		}
+    		veryLargeClass.addStudent(student);
+    	}
+    	return veryLargeClass;
+    }
 
     @BeforeEach
     void setUp() throws Exception {
@@ -29,13 +63,7 @@ public class CS2420ClassTest {
 
         smallClass = new CS2420Class();
         smallClass.addAll("src/assign02/a_small_2420_class.txt");
-
-        // TODO -- Extend this tester to add more tests for the CS 2420 classes above,
-        // as well as to
-        // create and test larger CS 2420 classes.
-        // (HINT: For larger CS 2420 classes, generate random names, uNIDs, contact
-        // info, and scores in a
-        // loop, instead of typing one at a time.)
+        
 
         Random random = new Random();
 
@@ -247,6 +275,68 @@ public class CS2420ClassTest {
     @Test
     public void testLargeUniformFinalScore() {
         assertEquals(100, largeUniformClass.computeClassAverage());
+    }
+    
+    @Test
+    public void testInvalidCategoryNoCrash() {
+        CS2420Student student = verySmallClass.lookup(2323232);
+        assertDoesNotThrow(() -> {
+            student.addScore(100, "banana");
+        });
+    }
+
+    @Test
+    public void testBoundaryA() {
+        CS2420Student s = new CS2420Student("A", "A", 1, new EmailAddress("a", "a.com"));
+        
+        s.addScore(93, "exam");
+        s.addScore(93, "assignment");
+        s.addScore(93, "lab");
+        s.addScore(93, "quiz");
+        
+        assertEquals("A", s.computeFinalGrade());
+    }
+
+    @Test
+    public void testEmptyAfterBadOperations() {
+        emptyClass.addScore(-1, 500, "invalid");
+        assertEquals(0, emptyClass.computeClassAverage());
+    }
+
+    @Test
+    public void testRepeatedDuplicateStudents() {
+        CS2420Student s = new CS2420Student("A", "B", 123, new EmailAddress("x", "x.com"));
+        
+        assertTrue(verySmallClass.addStudent(s));
+        assertFalse(verySmallClass.addStudent(s));
+        assertFalse(verySmallClass.addStudent(s));
+    }
+
+    @Test
+    public void testLookupStillWorksAfterNameChange() {
+        CS2420Student s = verySmallClass.lookup(1010101);
+        s.updateName("New", "Name");
+
+        assertEquals(1010101, verySmallClass.lookup(1010101).getUNID());
+    }
+
+    // Very Large Class tests
+    
+    @Test
+    public void testVeryLargeAllStudentsAdded() {
+        CS2420Class veryLargeClass = veryLargeClassSetup();
+        for (int uNID = 1000000; uNID < 1000100; uNID++) {
+            assertNotNull(veryLargeClass.lookup(uNID));
+        }
+        assertEquals(100, veryLargeClass.getContactList().size());
+    }
+
+    @Test
+    public void testVeryLargeClassAverageInRange() {
+        CS2420Class veryLargeClass = veryLargeClassSetup();
+        double average = veryLargeClass.computeClassAverage();
+        assertTrue(average >= 50 && average <= 100,
+                "expected class average between 50 and 100, got " + average);
     }
 
 }

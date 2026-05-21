@@ -17,10 +17,10 @@ public class UofUStudent {
 	
 	/**
 	 * Creates a student from the given first name, last name, and uNID.
-	 * 
-	 * @param firstName
-	 * @param lastName
-	 * @param uNID
+	 *
+	 * @param firstName - the student's first name
+	 * @param lastName - the student's last name
+	 * @param uNID - the student's unique University of Utah ID (immutable once set)
 	 */
 	public UofUStudent(String firstName, String lastName, int uNID) {
 		this.firstName = firstName;
