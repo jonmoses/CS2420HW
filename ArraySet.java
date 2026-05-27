@@ -3,12 +3,12 @@ package assign03;
 import java.util.Collection;
 import java.util.Comparator;
 
-public class ArraySet<E> implements Set<E>{
-	
-	E[] backingArray;
-	int length;
-	int size;
-	
+public class ArraySet<E> implements Set<E> {
+
+	private E[] backingArray;
+	private int length;
+	private int size;
+
 	public ArraySet() {
 		this.length = 8;
 		backingArray = (E[]) new Object[length];
@@ -16,65 +16,108 @@ public class ArraySet<E> implements Set<E>{
 	}
 
 	public ArraySet(Comparator<? super E> cmp) {
-		
-	}
 
+	}
 
 	@Override
 	public void add(E item) {
 		if (backingArray.length == size) {
 			this.length *= 2;
+
 			E[] tempArray = (E[]) new Object[length];
 			for (int i = 0; i < backingArray.length; i++) {
 				tempArray[i] = backingArray[i];
 			}
 			backingArray = tempArray;
 		}
-		
+
 		backingArray[size] = item;
 		size += 1;
 	}
 
 	@Override
 	public E remove(E item) {
-		// TODO Auto-generated method stub
-		return null;
+		E itemToBeReturned = null;
+		for (int i = 0; i < backingArray.length; i++) {
+			if (backingArray[i].equals(item)) {
+				itemToBeReturned = backingArray[i];
+				for (int j = i; j < backingArray.length - 1; j++) {
+					backingArray[i] = backingArray[j + 1];
+				}
+			}
+		}
+		return itemToBeReturned;
 	}
 
 	@Override
 	public boolean contains(E item) {
-		// TODO Auto-generated method stub
+		for (int i = 0; i < backingArray.length; i++) {
+			if (backingArray[i].equals(item)) {
+				return true;
+			}
+		}
 		return false;
 	}
 
 	@Override
 	public boolean containsAll(Collection<? extends E> items) {
-		// TODO Auto-generated method stub
-		return false;
+
+		for (E item : items) {
+			if (this.contains(item)) {
+				;
+			} else {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	@Override
 	public Object[] toArray() {
-		// TODO Auto-generated method stub
-		return null;
+		E[] returnArray = (E[]) new Object[size];
+		for (int i = 0; i < size; i++) {
+			returnArray[i] = backingArray[i];
+		}
+		return returnArray;
 	}
 
 	@Override
 	public int size() {
-		// TODO Auto-generated method stub
-		return 0;
+		return this.size;
 	}
 
 	@Override
 	public boolean isEmpty() {
-		// TODO Auto-generated method stub
-		return false;
+		return this.size == 0;
 	}
 
 	@Override
 	public void clear() {
-		// TODO Auto-generated method stub
-		
+		this.size = 0;
+	}
+
+	private int binarySearch(E item) {
+		int arrMiddle = size / 2;
+		int highIndex = size;
+		int lowIndex = 0;
+
+		while (highIndex >= lowIndex) {
+			arrMiddle = highIndex - ((highIndex - lowIndex) / 2);
+
+			if (backingArray[arrMiddle].equals(item)) {
+				return arrMiddle;
+			}
+			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) < 0) {
+
+				highIndex = arrMiddle;
+
+			}
+			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) > 0) {
+				lowIndex = arrMiddle;
+
+			}
+		}
+		return -1;
 	}
 
 }
