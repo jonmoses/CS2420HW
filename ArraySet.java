@@ -8,15 +8,22 @@ public class ArraySet<E> implements Set<E> {
 	private E[] backingArray;
 	private int length;
 	private int size;
-
+	private Comparator<? super E> cmp;
+	
+	
+	@SuppressWarnings("unchecked")
 	public ArraySet() {
 		this.length = 8;
 		backingArray = (E[]) new Object[length];
 		this.size = 0;
+		this.cmp = (obj1, obj2) -> ((Comparable<? super E>) obj1).compareTo(obj2);
 	}
 
 	public ArraySet(Comparator<? super E> cmp) {
-
+		this.length = 8;
+		backingArray = (E[]) new Object[length];
+		this.size = 0;
+		this.cmp = cmp;
 	}
 
 	@Override
@@ -30,8 +37,11 @@ public class ArraySet<E> implements Set<E> {
 			}
 			backingArray = tempArray;
 		}
-
-		backingArray[size] = item;
+		int indexToInsert = this.binaryIndexFinder(item);
+		for (int i = backingArray.length - 1; i >= indexToInsert; i--) {
+			backingArray[i] = backingArray[i - 1];
+		}
+		backingArray[indexToInsert] = item;
 		size += 1;
 	}
 
@@ -51,10 +61,9 @@ public class ArraySet<E> implements Set<E> {
 
 	@Override
 	public boolean contains(E item) {
-		for (int i = 0; i < backingArray.length; i++) {
-			if (backingArray[i].equals(item)) {
-				return true;
-			}
+		int binarySearchIndex = binarySearch(item);
+		if (cmp.compare(backingArray[binarySearchIndex], item) == 0) {
+			return true;
 		}
 		return false;
 	}
@@ -96,17 +105,27 @@ public class ArraySet<E> implements Set<E> {
 		this.size = 0;
 	}
 
-	private int binarySearch(E item) {
+	@SuppressWarnings("unchecked")
+	private int binaryIndexFinder(E item) {
 		int arrMiddle = size / 2;
 		int highIndex = size;
 		int lowIndex = 0;
 
 		while (highIndex >= lowIndex) {
 			arrMiddle = highIndex - ((highIndex - lowIndex) / 2);
-
-			if (backingArray[arrMiddle].equals(item)) {
+			E middleItem = backingArray[arrMiddle];
+			
+			if (cmp.compare(middleItem, item) == 0) {
 				return arrMiddle;
 			}
+			if (cmp.compare(item, backingArray[arrMiddle-1]) > 0 && cmp.compare(item, backingArray[arrMiddle+1]) < 0)
+				if (cmp.compare(item, middleItem) < 0) {
+					return arrMiddle;
+				}
+				else {
+					return arrMiddle + 1;
+				}
+					 
 			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) < 0) {
 
 				highIndex = arrMiddle;
@@ -119,5 +138,39 @@ public class ArraySet<E> implements Set<E> {
 		}
 		return -1;
 	}
+	
+	private int binarySearch(E item) {
+		int arrMiddle = size / 2;
+		int highIndex = size;
+		int lowIndex = 0;
+
+		while (highIndex >= lowIndex) {
+			arrMiddle = highIndex - ((highIndex - lowIndex) / 2);
+			E middleItem = backingArray[arrMiddle];
+			
+			if (cmp.compare(middleItem, item) == 0) {
+				return arrMiddle;
+			}
+			if (cmp.compare(item, backingArray[arrMiddle-1]) > 0 && cmp.compare(item, backingArray[arrMiddle+1]) < 0)
+				if (cmp.compare(item, middleItem) < 0) {
+					return arrMiddle;
+				}
+				else {
+					return arrMiddle + 1;
+				}
+					 
+			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) < 0) {
+
+				highIndex = arrMiddle;
+
+			}
+			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) > 0) {
+				lowIndex = arrMiddle;
+
+			}
+		}
+		return -1;
+
+
 
 }
