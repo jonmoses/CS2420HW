@@ -36,7 +36,7 @@ public class ArraySet<E> implements Set<E> {
 			}
 			backingArray = tempArray;
 		}
-		int indexToInsert = this.binaryIndexFinder(item);
+		int indexToInsert = this.binarySearch(item);
 		for (int i = backingArray.length - 1; i >= indexToInsert; i--) {
 			backingArray[i] = backingArray[i - 1];
 		}
@@ -104,71 +104,23 @@ public class ArraySet<E> implements Set<E> {
 		this.size = 0;
 	}
 
-	@SuppressWarnings("unchecked")
-	private int binaryIndexFinder(E item) {
-		int arrMiddle = size / 2;
-		int highIndex = size;
-		int lowIndex = 0;
-
-		while (highIndex >= lowIndex) {
-			arrMiddle = highIndex - ((highIndex - lowIndex) / 2);
-			E middleItem = backingArray[arrMiddle];
-
-			if (cmp.compare(middleItem, item) == 0) {
-				return arrMiddle;
-			}
-			if (cmp.compare(item, backingArray[arrMiddle - 1]) > 0
-					&& cmp.compare(item, backingArray[arrMiddle + 1]) < 0)
-				if (cmp.compare(item, middleItem) < 0) {
-					return arrMiddle;
-				} else {
-					return arrMiddle + 1;
-				}
-
-			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) < 0) {
-
-				highIndex = arrMiddle;
-
-			}
-			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) > 0) {
-				lowIndex = arrMiddle;
-
-			}
-		}
-		return -1;
-	}
-
+		
 	private int binarySearch(E item) {
-		int arrMiddle = size / 2;
-		int highIndex = size;
-		int lowIndex = 0;
-
-		while (highIndex >= lowIndex) {
-			arrMiddle = highIndex - ((highIndex - lowIndex) / 2);
-			E middleItem = backingArray[arrMiddle];
-
-			if (cmp.compare(middleItem, item) == 0) {
-				return arrMiddle;
-			}
-			if (cmp.compare(item, backingArray[arrMiddle - 1]) > 0
-					&& cmp.compare(item, backingArray[arrMiddle + 1]) < 0)
-				if (cmp.compare(item, middleItem) < 0) {
-					return arrMiddle;
-				} else {
-					return arrMiddle + 1;
-				}
-
-			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) < 0) {
-
-				highIndex = arrMiddle;
-
-			}
-			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) > 0) {
-				lowIndex = arrMiddle;
-
+		int low = 0;
+		int high = size; 
+		
+		while (low < high) {
+			int mid = low + (high - low) / 2;
+			int result = cmp.compare(item, backingArray[mid]);
+			if (result == 0) {
+				return mid;
+			} else if (result < 0) {
+				high = mid;
+			} else { 
+				low = mid + 1;
 			}
 		}
-		return -1;
-
+		return low;
 	}
+
 }
