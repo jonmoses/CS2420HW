@@ -9,8 +9,7 @@ public class ArraySet<E> implements Set<E> {
 	private int length;
 	private int size;
 	private Comparator<? super E> cmp;
-	
-	
+
 	@SuppressWarnings("unchecked")
 	public ArraySet() {
 		this.length = 8;
@@ -114,18 +113,18 @@ public class ArraySet<E> implements Set<E> {
 		while (highIndex >= lowIndex) {
 			arrMiddle = highIndex - ((highIndex - lowIndex) / 2);
 			E middleItem = backingArray[arrMiddle];
-			
+
 			if (cmp.compare(middleItem, item) == 0) {
 				return arrMiddle;
 			}
-			if (cmp.compare(item, backingArray[arrMiddle-1]) > 0 && cmp.compare(item, backingArray[arrMiddle+1]) < 0)
+			if (cmp.compare(item, backingArray[arrMiddle - 1]) > 0
+					&& cmp.compare(item, backingArray[arrMiddle + 1]) < 0)
 				if (cmp.compare(item, middleItem) < 0) {
 					return arrMiddle;
-				}
-				else {
+				} else {
 					return arrMiddle + 1;
 				}
-					 
+
 			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) < 0) {
 
 				highIndex = arrMiddle;
@@ -138,7 +137,7 @@ public class ArraySet<E> implements Set<E> {
 		}
 		return -1;
 	}
-	
+
 	private int binarySearch(E item) {
 		int arrMiddle = size / 2;
 		int highIndex = size;
@@ -147,18 +146,18 @@ public class ArraySet<E> implements Set<E> {
 		while (highIndex >= lowIndex) {
 			arrMiddle = highIndex - ((highIndex - lowIndex) / 2);
 			E middleItem = backingArray[arrMiddle];
-			
+
 			if (cmp.compare(middleItem, item) == 0) {
 				return arrMiddle;
 			}
-			if (cmp.compare(item, backingArray[arrMiddle-1]) > 0 && cmp.compare(item, backingArray[arrMiddle+1]) < 0)
+			if (cmp.compare(item, backingArray[arrMiddle - 1]) > 0
+					&& cmp.compare(item, backingArray[arrMiddle + 1]) < 0)
 				if (cmp.compare(item, middleItem) < 0) {
 					return arrMiddle;
-				}
-				else {
+				} else {
 					return arrMiddle + 1;
 				}
-					 
+
 			if (((Comparable<? super E>) item).compareTo(backingArray[arrMiddle]) < 0) {
 
 				highIndex = arrMiddle;
@@ -171,6 +170,5 @@ public class ArraySet<E> implements Set<E> {
 		}
 		return -1;
 
-
-
+	}
 }
