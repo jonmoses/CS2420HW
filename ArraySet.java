@@ -33,9 +33,9 @@ public class ArraySet<E> implements Set<E> {
 	        return;
 	    }
 
-	    if (size == backingArray.length) {
+	    if (size >= backingArray.length) {
 	        this.length *= 2;
-	        E[] tempArray = (E[]) new Object[length];
+	        E[] tempArray = (E[]) new Object[this.length];
 	        for (int i = 0; i < size; i++) {
 	            tempArray[i] = backingArray[i];
 	        }
@@ -53,8 +53,8 @@ public class ArraySet<E> implements Set<E> {
 	@Override
 	public E remove(E item) {
 		E itemToBeReturned = null;
-		for (int i = 0; i < backingArray.length; i++) {
-			if (backingArray[i].equals(item)) {
+		for (int i = 0; i < size; i++) {
+			if (cmp.compare(item, backingArray[i]) == 0) {
 				itemToBeReturned = backingArray[i];
 				for (int j = i; j < backingArray.length - 1; j++) {
 					backingArray[i] = backingArray[j + 1];
@@ -66,7 +66,11 @@ public class ArraySet<E> implements Set<E> {
 
 	@Override
 	public boolean contains(E item) {
+		if (size == 0) {
+			return false;
+		}
 		int binarySearchIndex = binarySearch(item);
+		
 		if (cmp.compare(backingArray[binarySearchIndex], item) == 0) {
 			return true;
 		}
