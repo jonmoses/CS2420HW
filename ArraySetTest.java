@@ -14,9 +14,9 @@ class ArraySetTest {
 
 	@BeforeEach
 	void setUp() throws Exception {
-		ArraySet<Integer> testArray = new ArraySet<Integer>();
-		IntegerComparator intCompare = new IntegerComparator();
-		ArraySet<Integer> testComparatorArray = new ArraySet<Integer>(intCompare);
+		testArray = new ArraySet<Integer>();
+		intCompare = new IntegerComparator();
+		testComparatorArray = new ArraySet<Integer>(intCompare);
 		for (int i = 0; i < 10; i++) {
 			testArray.add(i);
 			testComparatorArray.add(i);

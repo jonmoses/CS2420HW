@@ -27,22 +27,28 @@ public class ArraySet<E> implements Set<E> {
 
 	@Override
 	public void add(E item) {
-		if (backingArray.length == size) {
-			this.length *= 2;
+	    int index = binarySearch(item);
 
-			E[] tempArray = (E[]) new Object[length];
-			for (int i = 0; i < backingArray.length; i++) {
-				tempArray[i] = backingArray[i];
-			}
-			backingArray = tempArray;
-		}
-		int indexToInsert = this.binarySearch(item);
-		for (int i = backingArray.length - 1; i >= indexToInsert; i--) {
-			backingArray[i] = backingArray[i - 1];
-		}
-		backingArray[indexToInsert] = item;
-		size += 1;
+	    if (index < size && cmp.compare(backingArray[index], item) == 0) {
+	        return;
+	    }
+
+	    if (size == backingArray.length) {
+	        this.length *= 2;
+	        E[] tempArray = (E[]) new Object[length];
+	        for (int i = 0; i < size; i++) {
+	            tempArray[i] = backingArray[i];
+	        }
+	        backingArray = tempArray;
+	    }
+	    for (int i = size; i > index; i--) {
+	        backingArray[i] = backingArray[i - 1];
+	    }
+	    backingArray[index] = item;
+	    size++;
 	}
+	
+
 
 	@Override
 	public E remove(E item) {
