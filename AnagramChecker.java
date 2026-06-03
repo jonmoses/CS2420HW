@@ -15,13 +15,18 @@ public class AnagramChecker {
 	public static String sort(String word) {
 		int n = word.length();
 
-		char[] charWord = new char[n];
+		Character[] charWord = new Character[n];
 
 		for (int i = 0; i < n; i++) {
 			charWord[i] = word.charAt(i);
 		}
+		insertionSort(charWord, (char1, char2) -> char1 - char2);
 
-		String sortedWord = insertionSort(charWord, (char1, char2) -> ((String) char1).compareTo(char2));
+		String sortedWord = "";
+
+		for (int i = 0; i < n; i++) {
+			sortedWord += charWord[i];
+		}
 		return sortedWord;
 
 	}
@@ -62,8 +67,7 @@ public class AnagramChecker {
 	 * @return
 	 */
 	public static boolean areAnagrams(String word1, String word2) {
-		return false;
-
+		return sort(word1).equals(sort(word2));
 	}
 
 	/**
