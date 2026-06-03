@@ -1,5 +1,6 @@
 package CS2420_assign04;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 
 public class AnagramChecker {
@@ -81,7 +82,24 @@ public class AnagramChecker {
 	 * @return
 	 */
 	public static String[] getLargestAnagramGroup(String[] arr) {
-		return arr;
+		int bestAnagramCount = 0;
+		String[] bestAnagram = {};
+		for (String word : arr) {
+			int numberOfAnagrams = 0;
+			ArrayList<String> anagramArr = new ArrayList<String>();
+			for (int i = 0; i < arr.length; i++) {
+				if (sort(word).equals(sort(arr[i]))) {
+					numberOfAnagrams++;
+					anagramArr.add(word);
+				}
+
+			}
+			if (numberOfAnagrams > bestAnagramCount) {
+				bestAnagramCount = numberOfAnagrams;
+				bestAnagram = (String[]) anagramArr.toArray();
+			}
+		}
+		return bestAnagram;
 
 	}
 
