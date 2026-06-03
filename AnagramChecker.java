@@ -1,4 +1,4 @@
-package assign04;
+package CS2420_assign04;
 
 import java.util.Comparator;
 
@@ -26,18 +26,22 @@ public class AnagramChecker {
 	 * @param arr
 	 * @param cmp
 	 */
+
 	public static <T> void insertionSort(T[] arr, Comparator<? super T> cmp) {
-		
-		for (int i = 1; i < arr.length; i++) {
-			for (int j = arr.length - i - 1; j > 0; j--) {
-				if (cmp.compare(arr[i], arr[j]) > 0) {
-					T swap = null;
-					arr[j + 1] = swap;
-					arr[j + 1] = arr[i];
-					arr[i] = swap;
-				}
+		int n = arr.length;
+
+		for (int i = 1; i < n; i++) {
+			T key = arr[i];
+			int j = i - 1;
+
+			while (j >= 0 && cmp.compare(arr[j], key) > 0) {
+				arr[j + 1] = arr[j];
+				j = j - 1;
 			}
+
+			arr[j + 1] = key;
 		}
+
 	}
 
 	/**
