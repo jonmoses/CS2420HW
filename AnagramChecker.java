@@ -13,7 +13,16 @@ public class AnagramChecker {
 	 * @return
 	 */
 	public static String sort(String word) {
-		return word;
+		int n = word.length();
+
+		char[] charWord = new char[n];
+
+		for (int i = 0; i < n; i++) {
+			charWord[i] = word.charAt(i);
+		}
+
+		String sortedWord = insertionSort(charWord, (char1, char2) -> ((String) char1).compareTo(char2));
+		return sortedWord;
 
 	}
 
