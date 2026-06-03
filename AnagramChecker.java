@@ -28,6 +28,16 @@ public class AnagramChecker {
 	 */
 	public static <T> void insertionSort(T[] arr, Comparator<? super T> cmp) {
 		
+		for (int i = 1; i < arr.length; i++) {
+			for (int j = arr.length - i - 1; j > 0; j--) {
+				if (cmp.compare(arr[i], arr[j]) > 0) {
+					T swap = null;
+					arr[j + 1] = swap;
+					arr[j + 1] = arr[i];
+					arr[i] = swap;
+				}
+			}
+		}
 	}
 
 	/**
