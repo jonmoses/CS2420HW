@@ -1,4 +1,4 @@
-package CS2420_assign04;
+package assign04;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -68,7 +68,7 @@ public class AnagramChecker {
 	 * @return
 	 */
 	public static boolean areAnagrams(String word1, String word2) {
-		return sort(word1).equals(sort(word2));
+		return sort(word1.toLowerCase()).equals(sort(word2.toLowerCase()));
 	}
 
 	/**
@@ -88,19 +88,18 @@ public class AnagramChecker {
 			int numberOfAnagrams = 0;
 			ArrayList<String> anagramArr = new ArrayList<String>();
 			for (int i = 0; i < arr.length; i++) {
-				if (sort(word).equals(sort(arr[i]))) {
+				if (areAnagrams(word, arr[i])) {
 					numberOfAnagrams++;
-					anagramArr.add(word);
+					anagramArr.add(arr[i]);
 				}
 
 			}
 			if (numberOfAnagrams > bestAnagramCount) {
 				bestAnagramCount = numberOfAnagrams;
-				bestAnagram = (String[]) anagramArr.toArray();
+				bestAnagram = anagramArr.toArray(new String[anagramArr.size()]);
 			}
 		}
 		return bestAnagram;
-
 	}
 
 	/**

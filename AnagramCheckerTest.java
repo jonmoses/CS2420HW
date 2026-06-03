@@ -1,4 +1,4 @@
-package CS2420_assign04;
+package assign04;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,5 +25,18 @@ class AnagramCheckerTest {
 		AnagramChecker.insertionSort(testIntegers, (int1, int2) -> int1.compareTo(int2));
 		assertEquals(Arrays.toString(correctArr), Arrays.toString(testIntegers));
 	}
-
+	
+	
+	@Test 
+	void testAreAnagrams() {
+		assertTrue(AnagramChecker.areAnagrams("Crates", "Reacts"));
+	}
+	
+	
+	@Test 
+	void testReturnLargestGroup() {
+		String[] testAnagrams = {"haha", "Reacts", "Crates", "Deco"};
+		String[] answer = {"Reacts", "Crates"};
+		assertTrue(Arrays.equals(answer,AnagramChecker.getLargestAnagramGroup(testAnagrams)));
+	}
 }
