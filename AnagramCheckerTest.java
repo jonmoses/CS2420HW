@@ -39,4 +39,11 @@ class AnagramCheckerTest {
 		String[] answer = {"Reacts", "Crates"};
 		assertTrue(Arrays.equals(answer,AnagramChecker.getLargestAnagramGroup(testAnagrams)));
 	}
+	
+	
+	@Test
+	//src/assign02/a_small_2420_class.txt
+	void testReturnLargestGroupFromFile() {
+		System.out.println(Arrays.toString(AnagramChecker.getLargestAnagramGroup("src/assign04/sample_word_list.txt")));
+	}
 }

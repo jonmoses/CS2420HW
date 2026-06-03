@@ -1,7 +1,10 @@
 package assign04;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Scanner;
 
 public class AnagramChecker {
 
@@ -92,7 +95,6 @@ public class AnagramChecker {
 					numberOfAnagrams++;
 					anagramArr.add(arr[i]);
 				}
-
 			}
 			if (numberOfAnagrams > bestAnagramCount) {
 				bestAnagramCount = numberOfAnagrams;
@@ -101,6 +103,7 @@ public class AnagramChecker {
 		}
 		return bestAnagram;
 	}
+	
 
 	/**
 	 * This method behaves the same as the previous method, but reads the list of
@@ -113,8 +116,19 @@ public class AnagramChecker {
 	 * @return
 	 */
 	public static String[] getLargestAnagramGroup(String filename) {
-		return null;
-
+		File file = new File(filename);
+		Scanner fileScanner = null;
+		try {
+			fileScanner = new Scanner(file);
+		} catch (FileNotFoundException e) {
+			System.out.println("File not found");
+			e.printStackTrace();
+		}
+		ArrayList<String> wordList = new ArrayList<String>();
+		while (fileScanner.hasNext()) {
+			wordList.add(fileScanner.nextLine());
+		}
+		return getLargestAnagramGroup(wordList.toArray(new String[wordList.size()]));
 	}
 
 }
