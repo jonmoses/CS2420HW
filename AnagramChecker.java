@@ -6,15 +6,22 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Scanner;
 
+/**
+ * Assignment 4 Anagram checker class for CS2420 Summer 2026.
+ * 
+ * 
+ * @author Jonathan Moses and Jaron Burton
+ * @version 06/04/2026
+ */
 public class AnagramChecker {
 
 	/**
 	 * This method returns the version of the input string in which the characters
-	 * are sorted lexicographically. The sorting must be accomplished using your
-	 * implementation of insertion sort described next.
+	 * are sorted lexicographically. Utilizes the insertino sort method in this
+	 * class.
 	 * 
-	 * @param word
-	 * @return
+	 * @param word - a String that is assumed to have no whitespace
+	 * @return the string of the sorted letters in the original word
 	 */
 	public static String sort(String word) {
 		int n = word.length();
@@ -27,7 +34,7 @@ public class AnagramChecker {
 		insertionSort(charWord, (char1, char2) -> char1 - char2);
 
 		String sortedWord = "";
-
+		// converts the array of chars into a string.
 		for (int i = 0; i < n; i++) {
 			sortedWord += charWord[i];
 		}
@@ -36,39 +43,38 @@ public class AnagramChecker {
 	}
 
 	/**
-	 * This generic method sorts the input array using an insertion sort and the
-	 * input Comparator object.
+	 * insertion sort implemented using a provided comparator
 	 * 
 	 * 
 	 * @param <T>
-	 * @param arr
-	 * @param cmp
+	 * @param arrToSort - An array to be sorted
+	 * @param cmp       - The comparator to be used to compare type <T>
 	 */
 
-	public static <T> void insertionSort(T[] arr, Comparator<? super T> cmp) {
-		int n = arr.length;
+	public static <T> void insertionSort(T[] arrToSort, Comparator<? super T> cmp) {
 
-		for (int i = 1; i < n; i++) {
-			T key = arr[i];
+		for (int i = 1; i < arrToSort.length; i++) {
+			T key = arrToSort[i];
 			int j = i - 1;
-
-			while (j >= 0 && cmp.compare(arr[j], key) > 0) {
-				arr[j + 1] = arr[j];
+			// loops through the sorted section of the list until it finds a value smaller
+			// than the current one.
+			// this indicates that the current value belongs at the index one above.
+			while (j >= 0 && cmp.compare(arrToSort[j], key) > 0) {
+				arrToSort[j + 1] = arrToSort[j];
 				j = j - 1;
 			}
-
-			arr[j + 1] = key;
+			arrToSort[j + 1] = key;
 		}
 
 	}
 
 	/**
 	 * This method returns true if the two input strings are anagrams of each other,
-	 * otherwise returns false. This method must call your sort(String) method.
+	 * otherwise returns false. This method calls the sort(String) method.
 	 * 
 	 * @param word1
 	 * @param word2
-	 * @return
+	 * @return true if two strings are anagrams, false otherwise.
 	 */
 	public static boolean areAnagrams(String word1, String word2) {
 		return sort(word1.toLowerCase()).equals(sort(word2.toLowerCase()));
@@ -76,26 +82,29 @@ public class AnagramChecker {
 
 	/**
 	 * This method returns the largest group of anagrams in the input array of
-	 * words, in no particular order. If m is the size of the largest anagram group,
-	 * for automated testing we assume that there is only one anagram group of size
-	 * m. It returns an empty array if there are no anagrams in the input array.
-	 * This method must call your areAnagrams(String, String) method.
+	 * words, in no particular order. It returns an empty array if there are no
+	 * anagrams in the input array. This method must call your areAnagrams(String,
+	 * String) method.
 	 * 
-	 * @param arr
-	 * @return
+	 * @param wordArray - an array of Strings in no particular order
+	 * @return - An array of words in the input array that constitute the largest
+	 *         group of anagrams in the array
 	 */
-	public static String[] getLargestAnagramGroup(String[] arr) {
+	public static String[] getLargestAnagramGroup(String[] wordArray) {
 		int bestAnagramCount = 0;
 		String[] bestAnagram = {};
-		for (String word : arr) {
+		// Loop through each word in our array to find and count the number of anagrams.
+		for (String word : wordArray) {
 			int numberOfAnagrams = 0;
 			ArrayList<String> anagramArr = new ArrayList<String>();
-			for (int i = 0; i < arr.length; i++) {
-				if (areAnagrams(word, arr[i])) {
+			for (int i = 0; i < wordArray.length; i++) {
+				if (areAnagrams(word, wordArray[i])) {
 					numberOfAnagrams++;
-					anagramArr.add(arr[i]);
+					anagramArr.add(wordArray[i]);
 				}
 			}
+			// compare the current anagram set to the best anagram set so far.
+			// updates the best if found to be better.
 			if (numberOfAnagrams > bestAnagramCount) {
 				bestAnagramCount = numberOfAnagrams;
 				bestAnagram = anagramArr.toArray(new String[anagramArr.size()]);
@@ -103,21 +112,21 @@ public class AnagramChecker {
 		}
 		return bestAnagram;
 	}
-	
 
 	/**
 	 * This method behaves the same as the previous method, but reads the list of
 	 * words from the input filename. It is assumed that the file contains one word
 	 * per line. If the file does not exist or is empty, the method returns an empty
-	 * array because there are no anagrams. This method must call your
-	 * getLargestAnagramGroup(String[]) method.
+	 * array because there are no anagrams.
 	 * 
 	 * @param filename
-	 * @return
+	 * @return - An array of the words inside the file that constitute the largest
+	 *         group of anagrams found in the file
 	 */
 	public static String[] getLargestAnagramGroup(String filename) {
 		File file = new File(filename);
 		Scanner fileScanner = null;
+		// Use try catch to open the file
 		try {
 			fileScanner = new Scanner(file);
 		} catch (FileNotFoundException e) {
@@ -125,6 +134,8 @@ public class AnagramChecker {
 			e.printStackTrace();
 		}
 		ArrayList<String> wordList = new ArrayList<String>();
+		// construct an array of words using the scanner so we can re-use the
+		// getLargestAnagramGroup(String[]) method
 		while (fileScanner.hasNext()) {
 			wordList.add(fileScanner.nextLine());
 		}
