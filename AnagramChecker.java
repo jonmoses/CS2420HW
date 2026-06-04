@@ -110,7 +110,13 @@ public class AnagramChecker {
 				bestAnagram = anagramArr.toArray(new String[anagramArr.size()]);
 			}
 		}
-		return bestAnagram;
+		// returns an empty array if there are no anagrams. returns the array of
+		// anagrams otherwise.
+		if (bestAnagramCount == 1) {
+			return new String[0];
+		} else {
+			return bestAnagram;
+		}
 	}
 
 	/**
@@ -132,6 +138,8 @@ public class AnagramChecker {
 		} catch (FileNotFoundException e) {
 			System.out.println("File not found");
 			e.printStackTrace();
+			// returning an empty array here avoids null pointers exceptions down below
+			return new String[0];
 		}
 		ArrayList<String> wordList = new ArrayList<String>();
 		// construct an array of words using the scanner so we can re-use the

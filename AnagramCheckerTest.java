@@ -49,4 +49,48 @@ class AnagramCheckerTest {
 	void testReturnLargestGroupFromFile() {
 		System.out.println(Arrays.toString(AnagramChecker.getLargestAnagramGroup("src/assign04/sample_word_list.txt")));
 	}
+
+	@Test
+	void testInsertionSortAlreadySorted() {
+		Integer[] sorted = { 0, 1, 2, 3, 4, 5 };
+		Integer[] expected = { 0, 1, 2, 3, 4, 5 };
+		AnagramChecker.insertionSort(sorted, (a, b) -> a.compareTo(b));
+		assertEquals(Arrays.toString(expected), Arrays.toString(sorted));
+	}
+
+	@Test
+	void testInsertionSortSingleElement() {
+		Integer[] single = { 42 };
+		AnagramChecker.insertionSort(single, (a, b) -> a.compareTo(b));
+		assertEquals("[42]", Arrays.toString(single));
+	}
+
+	@Test
+	void testSort() {
+		assertEquals("ehllo", AnagramChecker.sort("hello"));
+	}
+
+	@Test
+	void testAreAnagramsFalse() {
+		assertFalse(AnagramChecker.areAnagrams("hello", "World"));
+	}
+
+	@Test
+	void testGetLargestAnagramGroupNoAnagrams() {
+		String[] noAnagrams = { "apple", "banana", "cherry" };
+		assertEquals(0, AnagramChecker.getLargestAnagramGroup(noAnagrams).length);
+	}
+
+	@Test
+	void testAreAnagramsDifferentLengths() {
+		assertFalse(AnagramChecker.areAnagrams("cat", "cats"));
+	}
+
+	@Test
+	void testGetLargestAnagramGroupThreePlus() {
+		String[] words = { "eat", "tea", "tan", "ate", "nat", "bat" };
+		String[] expected = { "eat", "tea", "ate" };
+		assertEquals(3, AnagramChecker.getLargestAnagramGroup(words).length);
+		assertTrue(Arrays.equals(expected, AnagramChecker.getLargestAnagramGroup(words)));
+	}
 }
