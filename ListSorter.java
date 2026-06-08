@@ -21,7 +21,7 @@ public class ListSorter {
 	 * @param threshold
 	 */
 	public static <T extends Comparable<? super T>> void mergesort(List<T> list, int threshold) {
-
+		
 	}
 
 	/**
@@ -70,6 +70,14 @@ public class ListSorter {
 
 	}
 
+	/**
+	 * This method generates and returns an List of integers 1 to size in descending
+	 * order. Again, make sure to return an ArrayList for the analysis.
+	 * 
+	 * 
+	 * @param size
+	 * @return
+	 */
 	public static List<Integer> generateDescending(int size) {
 		return null;
 
