@@ -27,40 +27,66 @@ public class ListSorter {
 		if (list.size() <= 1) {
 			return;
 		}
-		
+
+		mergesortHelper(list, threshold);
+
 	}
-	
+
 	private static <T extends Comparable<? super T>> void mergesortHelper(List<T> list, int threshold) {
 		if (list.size() <= threshold) {
 			insertionsort(list);
 			return;
 		}
-		
+
 		int middleIndex = list.size() / 2;
-		List<T> lowArr = list.subList(0, middleIndex);
-		List<T> highArr = list.subList(middleIndex + 1, list.size());
-		
+		List<T> lowArr = list.subList(0, middleIndex - 1);
+		List<T> highArr = list.subList(middleIndex, list.size());
+
 		mergesortHelper(lowArr, threshold);
 		mergesortHelper(highArr, threshold);
-		
+
 		int lowArrIndex = 0;
 		int highArrIndex = 0;
 		int originalArrIndex = 0;
 		while (lowArrIndex < lowArr.size() && highArrIndex < highArr.size()) {
 			if (lowArr.get(lowArrIndex).compareTo(highArr.get(highArrIndex)) <= 0) {
 				list.set(originalArrIndex, lowArr.get(lowArrIndex));
-			}
-			else {
+			} else {
 				list.set(originalArrIndex, highArr.get(highArrIndex));
 			}
 		}
 
 	}
-	
-	
+
 	private static <T extends Comparable<? super T>> void insertionsort(List<T> list) {
-		
+		int size = list.size();
+
+		for (int unsortedStart = 0; unsortedStart < size; unsortedStart++) {
+			T unsortedValue = list.get(unsortedStart);
+			for (int j = unsortedStart - 1; j >= 0; j++) {
+				if (unsortedValue.compareTo(list.get(j)) > 0) {
+					list.set(unsortedStart, list.get(j));
+					list.set(j, unsortedValue);
+				}
+			}
+
+		}
+
+//		int n = list.size();
+//
+//		for (int i = 1; i < n; i++) {
+//			T key = list.get(i);
+//			int j = i - 1;
+//
+//			while (j >= 0 && list.get(j).compareTo(key) > 0) {
+//				list.set(j + 1, key);
+//				j = j - 1;
+//			}
+//
+//			list.set(j + 2, key);
+//		}
 	}
+
 	/**
 	 * This method performs a quicksort on the generic List given as input. The
 	 * second parameter indicates the method for selecting a pivot element. (During
