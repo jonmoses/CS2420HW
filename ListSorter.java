@@ -120,10 +120,7 @@ public class ListSorter {
 	 * not switch over to insertion sort at any point.
 	 */
 	public static <T extends Comparable<? super T>> void quicksort(List<T> list, PivotChooser<T> chooser) {
-		if (list == null || list.size() <= 1) {
-			return;
-		}
-		executeQuickSort(list, 0, list.size() - 1, chooser);
+
 	}
 
 	/**
@@ -131,15 +128,7 @@ public class ListSorter {
 	 */
 	private static <T extends Comparable<? super T>> void executeQuickSort(List<T> list, int startIndex, int endIndex,
 			PivotChooser<T> chooser) {
-		if (startIndex >= endIndex) {
-			return;
-		}
-
-		int pivotIndex = partition(list, startIndex, endIndex, chooser);
-
-		// Recursively sort elements before and after the partition pivot
-		executeQuickSort(list, startIndex, pivotIndex - 1, chooser);
-		executeQuickSort(list, pivotIndex + 1, endIndex, chooser);
+		return;
 	}
 
 	/**
@@ -148,25 +137,8 @@ public class ListSorter {
 	 */
 	private static <T extends Comparable<? super T>> int partition(List<T> list, int startIndex, int endIndex,
 			PivotChooser<T> chooser) {
-		// Use the strategy to pick a pivot index, then swap it to the end
-		int chosenPivotIndex = chooser.getPivotIndex(list, startIndex, endIndex);
-		Collections.swap(list, chosenPivotIndex, endIndex);
-		T pivotValue = list.get(endIndex);
+		return endIndex;
 
-		int smallerElementTrackingIndex = startIndex - 1;
-
-		for (int currentScanIndex = startIndex; currentScanIndex < endIndex; currentScanIndex++) {
-			if (list.get(currentScanIndex).compareTo(pivotValue) <= 0) {
-				smallerElementTrackingIndex++;
-				Collections.swap(list, smallerElementTrackingIndex, currentScanIndex);
-			}
-		}
-
-		// Place the pivot value into its final sorted position
-		int finalPivotPosition = smallerElementTrackingIndex + 1;
-		Collections.swap(list, finalPivotPosition, endIndex);
-
-		return finalPivotPosition;
 	}
 
 	/**
@@ -174,8 +146,8 @@ public class ListSorter {
 	 * order. For the analysis, make sure this returns an ArrayList instance of the
 	 * List interface.
 	 */
-	public static List<Integer> generateAscending(int size) {
-		List<Integer> ascendingList = new ArrayList<>(size);
+	public static ArrayList<Integer> generateAscending(int size) {
+		ArrayList<Integer> ascendingList = new ArrayList<>(size);
 		for (int value = 1; value <= size; value++) {
 			ascendingList.add(value);
 		}
@@ -186,8 +158,8 @@ public class ListSorter {
 	 * This method generates and returns a List of integers 1 to size in permuted
 	 * order (i.e., randomly ordered).
 	 */
-	public static List<Integer> generatePermuted(int size) {
-		List<Integer> randomList = generateAscending(size);
+	public static ArrayList<Integer> generatePermuted(int size) {
+		ArrayList<Integer> randomList = generateAscending(size);
 		Collections.shuffle(randomList);
 		return randomList;
 	}
@@ -196,8 +168,8 @@ public class ListSorter {
 	 * This method generates and returns a List of integers 1 to size in descending
 	 * order. Again, make sure to return an ArrayList for the analysis.
 	 */
-	public static List<Integer> generateDescending(int size) {
-		List<Integer> descendingList = new ArrayList<>(size);
+	public static ArrayList<Integer> generateDescending(int size) {
+		ArrayList<Integer> descendingList = new ArrayList<>(size);
 		for (int value = size; value >= 1; value--) {
 			descendingList.add(value);
 		}
