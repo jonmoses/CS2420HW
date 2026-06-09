@@ -120,7 +120,10 @@ public class ListSorter {
 	 * not switch over to insertion sort at any point.
 	 */
 	public static <T extends Comparable<? super T>> void quicksort(List<T> list, PivotChooser<T> chooser) {
-
+		if (list.size() <= 1 || list == null) {
+			return;
+		}
+		executeQuickSort(list, 0, list.size() - 1, chooser);
 	}
 
 	/**
