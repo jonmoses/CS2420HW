@@ -1,5 +1,7 @@
 package assign05;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class ListSorter {
@@ -16,134 +18,189 @@ public class ListSorter {
 	 * will perform timing experiments to determine which threshold value works
 	 * best.
 	 * 
-	 * @param <T>
-	 * @param list
-	 * @param threshold
+	 * @param <T>       The type of elements in the list, which must be comparable
+	 * @param list      The target list to sort
+	 * @param threshold The sublist size boundary below which insertion sort is used
 	 */
 	public static <T extends Comparable<? super T>> void mergesort(List<T> list, int threshold) {
-		if (threshold < 0) {
-			throw new IllegalArgumentException("invalid threshold");
+		if (threshold <= 0) {
+			throw new IllegalArgumentException("Threshold must be a positive integer.");
 		}
-		if (list.size() <= 1) {
+
+		if (list == null || list.size() <= 1) {
 			return;
 		}
 
-		mergesortHelper(list, threshold);
-
+		mergesortHelper(list, 0, list.size() - 1, threshold);
 	}
 
-	private static <T extends Comparable<? super T>> void mergesortHelper(List<T> list, int threshold) {
-		if (list.size() <= threshold) {
-			insertionsort(list);
+	/**
+	 * 
+	 */
+	private static <T extends Comparable<? super T>> void mergesortHelper(List<T> list, int startIndex, int endIndex,
+			int threshold) {
+		if (startIndex >= endIndex) {
 			return;
 		}
 
-		int middleIndex = list.size() / 2;
-		List<T> lowArr = list.subList(0, middleIndex - 1);
-		List<T> highArr = list.subList(middleIndex, list.size());
+		int currentSublistSize = endIndex - startIndex + 1;
 
-		mergesortHelper(lowArr, threshold);
-		mergesortHelper(highArr, threshold);
+		if (currentSublistSize <= threshold) {
+			InsertionSort(list, startIndex, endIndex);
+			return;
+		}
 
-		int lowArrIndex = 0;
-		int highArrIndex = 0;
-		int originalArrIndex = 0;
-		while (lowArrIndex < lowArr.size() && highArrIndex < highArr.size()) {
-			if (lowArr.get(lowArrIndex).compareTo(highArr.get(highArrIndex)) <= 0) {
-				list.set(originalArrIndex, lowArr.get(lowArrIndex));
+		int midpointIndex = startIndex + (endIndex - startIndex) / 2;
+
+		mergesortHelper(list, startIndex, midpointIndex, threshold);
+		mergesortHelper(list, midpointIndex + 1, endIndex, threshold);
+
+		merge(list, startIndex, midpointIndex, endIndex);
+	}
+
+	/**
+	 * 
+	 * 
+	 */
+	private static <T extends Comparable<? super T>> void merge(List<T> list, int startIndex, int midpointIndex,
+			int endIndex) {
+		List<T> leftSegment = new ArrayList<>(list.subList(startIndex, midpointIndex + 1));
+		List<T> rightSegment = new ArrayList<>(list.subList(midpointIndex + 1, endIndex + 1));
+
+		int leftPointer = 0;
+		int rightPointer = 0;
+		int mainListPointer = startIndex;
+
+		while (leftPointer < leftSegment.size() && rightPointer < rightSegment.size()) {
+			if (leftSegment.get(leftPointer).compareTo(rightSegment.get(rightPointer)) <= 0) {
+				list.set(mainListPointer, leftSegment.get(leftPointer));
+				leftPointer++;
 			} else {
-				list.set(originalArrIndex, highArr.get(highArrIndex));
+				list.set(mainListPointer, rightSegment.get(rightPointer));
+				rightPointer++;
 			}
+			mainListPointer++;
 		}
 
+		while (leftPointer < leftSegment.size()) {
+			list.set(mainListPointer, leftSegment.get(leftPointer));
+			leftPointer++;
+			mainListPointer++;
+		}
+
+		while (rightPointer < rightSegment.size()) {
+			list.set(mainListPointer, rightSegment.get(rightPointer));
+			rightPointer++;
+			mainListPointer++;
+		}
 	}
 
-	private static <T extends Comparable<? super T>> void insertionsort(List<T> list) {
-		int size = list.size();
+	/**
+	 * 
+	 */
+	private static <T extends Comparable<? super T>> void InsertionSort(List<T> list, int startIndex, int endIndex) {
+		for (int currentElementIndex = startIndex + 1; currentElementIndex <= endIndex; currentElementIndex++) {
+			T currentKey = list.get(currentElementIndex);
+			int comparisonIndex = currentElementIndex - 1;
 
-		for (int unsortedStart = 0; unsortedStart < size; unsortedStart++) {
-			T unsortedValue = list.get(unsortedStart);
-			for (int j = unsortedStart - 1; j >= 0; j++) {
-				if (unsortedValue.compareTo(list.get(j)) > 0) {
-					list.set(unsortedStart, list.get(j));
-					list.set(j, unsortedValue);
-				}
+			while (comparisonIndex >= startIndex && list.get(comparisonIndex).compareTo(currentKey) > 0) {
+				list.set(comparisonIndex + 1, list.get(comparisonIndex));
+				comparisonIndex--;
 			}
-
+			list.set(comparisonIndex + 1, currentKey);
 		}
-
-//		int n = list.size();
-//
-//		for (int i = 1; i < n; i++) {
-//			T key = list.get(i);
-//			int j = i - 1;
-//
-//			while (j >= 0 && list.get(j).compareTo(key) > 0) {
-//				list.set(j + 1, key);
-//				j = j - 1;
-//			}
-//
-//			list.set(j + 2, key);
-//		}
 	}
 
 	/**
 	 * This method performs a quicksort on the generic List given as input. The
-	 * second parameter indicates the method for selecting a pivot element. (During
-	 * analysis, you will perform timing experiments to determine which
-	 * pivot-choosing strategy works best.) An instance of any class that implements
-	 * the provided PivotChooser interface may be used.
+	 * second parameter indicates the method for selecting a pivot element.
 	 * 
 	 * This should be a "driver" method, which calls your private recursive
 	 * quicksort method. Unlike for merge sort, your quicksort implementation must
 	 * not switch over to insertion sort at any point.
-	 * 
-	 * @param <T>
-	 * @param list
-	 * @param chooser
 	 */
 	public static <T extends Comparable<? super T>> void quicksort(List<T> list, PivotChooser<T> chooser) {
+		if (list == null || list.size() <= 1) {
+			return;
+		}
+		executeQuickSort(list, 0, list.size() - 1, chooser);
+	}
 
+	/**
+	 * Recursive helper method for the quicksort algorithm.
+	 */
+	private static <T extends Comparable<? super T>> void executeQuickSort(List<T> list, int startIndex, int endIndex,
+			PivotChooser<T> chooser) {
+		if (startIndex >= endIndex) {
+			return;
+		}
+
+		int pivotIndex = partition(list, startIndex, endIndex, chooser);
+
+		// Recursively sort elements before and after the partition pivot
+		executeQuickSort(list, startIndex, pivotIndex - 1, chooser);
+		executeQuickSort(list, pivotIndex + 1, endIndex, chooser);
+	}
+
+	/**
+	 * Partitions the list segment around a pivot chosen by the PivotChooser
+	 * strategy.
+	 */
+	private static <T extends Comparable<? super T>> int partition(List<T> list, int startIndex, int endIndex,
+			PivotChooser<T> chooser) {
+		// Use the strategy to pick a pivot index, then swap it to the end
+		int chosenPivotIndex = chooser.getPivotIndex(list, startIndex, endIndex);
+		Collections.swap(list, chosenPivotIndex, endIndex);
+		T pivotValue = list.get(endIndex);
+
+		int smallerElementTrackingIndex = startIndex - 1;
+
+		for (int currentScanIndex = startIndex; currentScanIndex < endIndex; currentScanIndex++) {
+			if (list.get(currentScanIndex).compareTo(pivotValue) <= 0) {
+				smallerElementTrackingIndex++;
+				Collections.swap(list, smallerElementTrackingIndex, currentScanIndex);
+			}
+		}
+
+		// Place the pivot value into its final sorted position
+		int finalPivotPosition = smallerElementTrackingIndex + 1;
+		Collections.swap(list, finalPivotPosition, endIndex);
+
+		return finalPivotPosition;
 	}
 
 	/**
 	 * This method generates and returns a List of integers 1 to size in ascending
 	 * order. For the analysis, make sure this returns an ArrayList instance of the
 	 * List interface.
-	 * 
-	 * @param size
-	 * @return
 	 */
 	public static List<Integer> generateAscending(int size) {
-		return null;
-
+		List<Integer> ascendingList = new ArrayList<>(size);
+		for (int value = 1; value <= size; value++) {
+			ascendingList.add(value);
+		}
+		return ascendingList;
 	}
 
 	/**
 	 * This method generates and returns a List of integers 1 to size in permuted
-	 * order (i,e., randomly ordered). You may adapt the shuffle method written in
-	 * Class Meeting 8 or make use of Java's Collections.shuffle method. Again, make
-	 * sure to return an ArrayList for the analysis
-	 * 
-	 * @param size
-	 * @return
+	 * order (i.e., randomly ordered).
 	 */
 	public static List<Integer> generatePermuted(int size) {
-		return null;
-
+		List<Integer> randomList = generateAscending(size);
+		Collections.shuffle(randomList);
+		return randomList;
 	}
 
 	/**
-	 * This method generates and returns an List of integers 1 to size in descending
+	 * This method generates and returns a List of integers 1 to size in descending
 	 * order. Again, make sure to return an ArrayList for the analysis.
-	 * 
-	 * 
-	 * @param size
-	 * @return
 	 */
 	public static List<Integer> generateDescending(int size) {
-		return null;
-
+		List<Integer> descendingList = new ArrayList<>(size);
+		for (int value = size; value >= 1; value--) {
+			descendingList.add(value);
+		}
+		return descendingList;
 	}
-
 }
