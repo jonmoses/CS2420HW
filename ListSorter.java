@@ -123,21 +123,21 @@ public class ListSorter {
 		if (list.size() <= 1 || list == null) {
 			return;
 		}
-		executeQuickSort(list, 0, list.size() - 1, chooser);
+		quicksortHelper(list, 0, list.size() - 1, chooser);
 	}
 
 	/**
 	 * Recursive helper method for the quicksort algorithm.
 	 */
-	private static <T extends Comparable<? super T>> void executeQuickSort(List<T> list, int startIndex, int endIndex,
+	private static <T extends Comparable<? super T>> void quicksortHelper(List<T> list, int startIndex, int endIndex,
 			PivotChooser<T> chooser) {
 		if (startIndex >= endIndex) {
 			return;
 		}
 		int pivotIndex = partition(list, startIndex, endIndex, chooser);
 
-		executeQuickSort(list, startIndex, pivotIndex - 1, chooser);
-		executeQuickSort(list, pivotIndex, endIndex, chooser);
+		quicksortHelper(list, startIndex, pivotIndex - 1, chooser);
+		quicksortHelper(list, pivotIndex, endIndex, chooser);
 
 	}
 
