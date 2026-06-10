@@ -149,7 +149,7 @@ public class ListSorter {
 		T pivotValue = list.get(endIndex);
 
 		int bottomSearchIndex = startIndex;
-		int topSearchIndex = endIndex;
+		int topSearchIndex = endIndex - 1;
 		boolean bottomFound = false;
 		boolean topFound = false;
 
@@ -184,8 +184,13 @@ public class ListSorter {
 		list.set(bottomSearchIndex, pivotValue);
 
 		// recursive call
-		quicksortHelper(list, startIndex, bottomSearchIndex - 1, chooser);
-		quicksortHelper(list, bottomSearchIndex + 1, endIndex, chooser);
+		if (!(startIndex == bottomSearchIndex)) {
+			quicksortHelper(list, startIndex, bottomSearchIndex - 1, chooser);
+		}
+
+		if (!(endIndex == topSearchIndex)) {
+			quicksortHelper(list, bottomSearchIndex + 1, endIndex - 1, chooser);
+		}
 
 	}
 
