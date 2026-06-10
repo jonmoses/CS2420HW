@@ -65,4 +65,12 @@ class ListSorterTest {
 
 	}
 
+	@Test
+	void testQuickSortRandomListMedian() {
+
+		ListSorter.quicksort(randomOrderListOdd, new MedianOfThreePivotChooser<Integer>());
+		assertEquals(sortedAscendingListOdd, randomOrderListOdd);
+
+	}
+
 }

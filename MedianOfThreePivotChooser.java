@@ -14,11 +14,11 @@ public class MedianOfThreePivotChooser<E extends Comparable<? super E>> implemen
 		E midValue = list.get(midIndex);
 		E rightValue = list.get(rightIndex);
 
-		if ((leftValue.compareTo(rightValue) < 0 && leftValue.compareTo(midValue) > 0)
-				|| (leftValue.compareTo(rightValue) > 0 && leftValue.compareTo(midValue) < 0)) {
+		if (((leftValue.compareTo(rightValue) < 0 && leftValue.compareTo(midValue) > 0))
+				|| ((leftValue.compareTo(rightValue) > 0 && leftValue.compareTo(midValue) < 0))) {
 			return leftIndex;
-		} else if ((rightValue.compareTo(leftValue) < 0 && rightValue.compareTo(midValue) > 0)
-				|| (rightValue.compareTo(leftValue) < 0 && rightValue.compareTo(midValue) > 0)) {
+		} else if (((rightValue.compareTo(leftValue) < 0 && rightValue.compareTo(midValue) > 0))
+				|| ((rightValue.compareTo(leftValue) > 0 && rightValue.compareTo(midValue) < 0))) {
 			return rightIndex;
 		} else {
 			return midIndex;
