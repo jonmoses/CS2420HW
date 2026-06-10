@@ -73,4 +73,12 @@ class ListSorterTest {
 
 	}
 
+	@Test
+	void testQuickSortRandomListRandom() {
+
+		ListSorter.quicksort(randomOrderListOdd, new RandomPivotChooser<Integer>());
+		assertEquals(sortedAscendingListOdd, randomOrderListOdd);
+
+	}
+
 }
