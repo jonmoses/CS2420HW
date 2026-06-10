@@ -9,7 +9,7 @@ public class MedianOfThreePivotChooser<E extends Comparable<? super E>> implemen
 
 	@Override
 	public int getPivotIndex(List<E> list, int leftIndex, int rightIndex) {
-		int midIndex = list.size() / 2;
+		int midIndex = leftIndex + ((rightIndex - leftIndex) / 2);
 		E leftValue = list.get(leftIndex);
 		E midValue = list.get(midIndex);
 		E rightValue = list.get(rightIndex);
