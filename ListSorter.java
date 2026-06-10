@@ -136,7 +136,7 @@ public class ListSorter {
 			PivotChooser<T> chooser) {
 		int pivotIndex = chooser.getPivotIndex(list, startIndex, endIndex);
 
-		if (list.size() <= 1) {
+		if (list.size() <= 1 || startIndex >= endIndex) {
 			return;
 		}
 
@@ -153,7 +153,7 @@ public class ListSorter {
 		boolean bottomFound = false;
 		boolean topFound = false;
 
-		while (bottomSearchIndex < topSearchIndex) {
+		while (bottomSearchIndex <= topSearchIndex) {
 
 			if (!(list.get(bottomSearchIndex).compareTo(pivotValue) > 0)) {
 				bottomSearchIndex++;
@@ -189,7 +189,7 @@ public class ListSorter {
 		}
 
 		if (!(endIndex == topSearchIndex)) {
-			quicksortHelper(list, bottomSearchIndex + 1, endIndex - 1, chooser);
+			quicksortHelper(list, bottomSearchIndex + 1, endIndex, chooser);
 		}
 
 	}
