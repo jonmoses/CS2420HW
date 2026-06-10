@@ -5,11 +5,11 @@ import java.util.List;
 /**
  * should select the first element as the pivot.
  */
-public class FirstPivotChooser implements PivotChooser<Comparable<? super E>> {
+public class FirstPivotChooser<E extends Comparable<? super E>> implements PivotChooser<E> {
 
 	@Override
-	public int getPivotIndex(List<Comparable<? super E>> list, int leftIndex, int rightIndex) {
-		return list.get(leftIndex);
+	public int getPivotIndex(List<E> list, int leftIndex, int rightIndex) {
+		return leftIndex;
 	}
 
 }

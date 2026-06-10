@@ -131,7 +131,14 @@ public class ListSorter {
 	 */
 	private static <T extends Comparable<? super T>> void executeQuickSort(List<T> list, int startIndex, int endIndex,
 			PivotChooser<T> chooser) {
-		return;
+		if (startIndex >= endIndex) {
+			return;
+		}
+		int pivotIndex = partition(list, startIndex, endIndex, chooser);
+
+		executeQuickSort(list, startIndex, pivotIndex - 1, chooser);
+		executeQuickSort(list, pivotIndex, endIndex, chooser);
+
 	}
 
 	/**
@@ -140,7 +147,10 @@ public class ListSorter {
 	 */
 	private static <T extends Comparable<? super T>> int partition(List<T> list, int startIndex, int endIndex,
 			PivotChooser<T> chooser) {
-		return endIndex;
+		FirstPivotChooser<T> myChooser = new FirstPivotChooser<>();
+		int pivotIndex = myChooser.getPivotIndex(list, startIndex, endIndex);
+
+		return pivotIndex;
 
 	}
 
@@ -149,8 +159,8 @@ public class ListSorter {
 	 * order. For the analysis, make sure this returns an ArrayList instance of the
 	 * List interface.
 	 */
-	public static ArrayList<Integer> generateAscending(int size) {
-		ArrayList<Integer> ascendingList = new ArrayList<>(size);
+	public static List<Integer> generateAscending(int size) {
+		List<Integer> ascendingList = new ArrayList<>(size);
 		for (int value = 1; value <= size; value++) {
 			ascendingList.add(value);
 		}
@@ -161,8 +171,8 @@ public class ListSorter {
 	 * This method generates and returns a List of integers 1 to size in permuted
 	 * order (i.e., randomly ordered).
 	 */
-	public static ArrayList<Integer> generatePermuted(int size) {
-		ArrayList<Integer> randomList = generateAscending(size);
+	public static List<Integer> generatePermuted(int size) {
+		List<Integer> randomList = generateAscending(size);
 		Collections.shuffle(randomList);
 		return randomList;
 	}
@@ -171,8 +181,8 @@ public class ListSorter {
 	 * This method generates and returns a List of integers 1 to size in descending
 	 * order. Again, make sure to return an ArrayList for the analysis.
 	 */
-	public static ArrayList<Integer> generateDescending(int size) {
-		ArrayList<Integer> descendingList = new ArrayList<>(size);
+	public static List<Integer> generateDescending(int size) {
+		List<Integer> descendingList = new ArrayList<>(size);
 		for (int value = size; value >= 1; value--) {
 			descendingList.add(value);
 		}
