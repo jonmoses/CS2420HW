@@ -135,7 +135,12 @@ public class ListSorter {
 			return;
 		}
 		int pivotIndex = partition(list, startIndex, endIndex, chooser);
+		
+		// TODO still need to implement the switching. 
 
+		// TODO this is wrong, we don't necessarily want to split the list around the
+		// pivots original index, we want to seperate it into lists that are greater
+		// than or less than the pivot value. 
 		quicksortHelper(list, startIndex, pivotIndex - 1, chooser);
 		quicksortHelper(list, pivotIndex, endIndex, chooser);
 
