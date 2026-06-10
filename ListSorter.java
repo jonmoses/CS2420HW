@@ -124,6 +124,7 @@ public class ListSorter {
 			return;
 		}
 		quicksortHelper(list, 0, list.size() - 1, chooser);
+
 	}
 
 	/**
@@ -131,18 +132,13 @@ public class ListSorter {
 	 */
 	private static <T extends Comparable<? super T>> void quicksortHelper(List<T> list, int startIndex, int endIndex,
 			PivotChooser<T> chooser) {
-		if (startIndex >= endIndex) {
-			return;
-		}
-		int pivotIndex = partition(list, startIndex, endIndex, chooser);
-		
-		// TODO still need to implement the switching. 
+		int pivotIndex = chooser.getPivotIndex(list, startIndex, endIndex);
 
-		// TODO this is wrong, we don't necessarily want to split the list around the
-		// pivots original index, we want to seperate it into lists that are greater
-		// than or less than the pivot value. 
-		quicksortHelper(list, startIndex, pivotIndex - 1, chooser);
-		quicksortHelper(list, pivotIndex, endIndex, chooser);
+		T temp = list.get(endIndex);
+		list.set(endIndex, list.get(pivotIndex));
+		list.set(pivotIndex, temp);
+
+		T pivotValue = list.get(endIndex);
 
 	}
 
