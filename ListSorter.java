@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.hamcrest.core.IsNull;
+
 public class ListSorter {
 
 	/**
@@ -134,26 +136,56 @@ public class ListSorter {
 			PivotChooser<T> chooser) {
 		int pivotIndex = chooser.getPivotIndex(list, startIndex, endIndex);
 
+		//swap pivot to last index and swap previous last value to former pivot index
+		
 		T temp = list.get(endIndex);
 		list.set(endIndex, list.get(pivotIndex));
 		list.set(pivotIndex, temp);
 
 		T pivotValue = list.get(endIndex);
+		
+		int bottomSearchIndex = 0;
+		int topSearchIndex = endIndex;
+		boolean bottomFound = false;
+		boolean topFound = false;
+		
+		while (bottomSearchIndex < topSearchIndex) {
+			
+			if (!(list.get(bottomSearchIndex).compareTo(pivotValue) > 0)) {
+				bottomSearchIndex++;
+			} else {
+				bottomFound = true;
+			}
+			// checks if the current value at top search index is less than the pivot, if its not, we increment the top search index
+			// if it is, we set the found == to true
+			if (!(list.get(topSearchIndex).compareTo(pivotValue) < 0)) {
+				topSearchIndex--;
+			} else {
+				topFound = true;
+			}
+			
+			// once a value for the top and bottom have been found, swap their indexes
+			if (bottomFound && topFound) {
+				T swap = list.get(bottomSearchIndex);
+				list.set(bottomSearchIndex, list.get(topSearchIndex));
+				list.set(topSearchIndex, swap);
+				bottomFound = false;
+				topFound = false;
+			}
+		}
+		
+		// swapping the pivot back into place
+		list.set(endIndex, list.get(bottomSearchIndex));
+		list.set(bottomSearchIndex, pivotValue);
+		
+		
+		// recursive call
+		quicksortHelper(list, startIndex, bottomSearchIndex - 1, chooser);
+		quicksortHelper(list, bottomSearchIndex + 1, endIndex, chooser);
+
 
 	}
 
-	/**
-	 * Partitions the list segment around a pivot chosen by the PivotChooser
-	 * strategy.
-	 */
-	private static <T extends Comparable<? super T>> int partition(List<T> list, int startIndex, int endIndex,
-			PivotChooser<T> chooser) {
-		FirstPivotChooser<T> myChooser = new FirstPivotChooser<>();
-		int pivotIndex = myChooser.getPivotIndex(list, startIndex, endIndex);
-
-		return pivotIndex;
-
-	}
 
 	/**
 	 * This method generates and returns a List of integers 1 to size in ascending
