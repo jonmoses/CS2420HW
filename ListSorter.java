@@ -134,11 +134,12 @@ public class ListSorter {
 	 */
 	private static <T extends Comparable<? super T>> void quicksortHelper(List<T> list, int startIndex, int endIndex,
 			PivotChooser<T> chooser) {
-		int pivotIndex = chooser.getPivotIndex(list, startIndex, endIndex);
 
 		if (list.size() <= 1 || startIndex >= endIndex) {
 			return;
 		}
+
+		int pivotIndex = chooser.getPivotIndex(list, startIndex, endIndex);
 
 		// swap pivot to last index and swap previous last value to former pivot index
 
