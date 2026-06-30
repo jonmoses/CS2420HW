@@ -278,6 +278,31 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 				}
 			}
 		}
+		
+		
+		
+	}
+	
+	private class BSTIterator implements Iterator<Type> {
+		BinaryNode next = root;
+		boolean canRemove = false;
+		
+		@Override
+		public boolean hasNext() {
+			if ()
+			return false;
+		}
+
+		@Override
+		public Type next() {
+			// TODO Auto-generated method stub
+			return null;
+		}
+		
+		public void remove() {
+			
+		}
+
 	}
 
 }
