@@ -19,7 +19,7 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		if (root == null) {
 			root = new BinaryNode(item);
 			size++;
-			return false;
+			return true;
 		}
 		if (root.contains(item)) {
 			return false;
@@ -39,6 +39,9 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 
 	@Override
 	public boolean contains(Type item) {
+		if (root == null) {
+			return false;
+		}
 		return root.contains(item);
 	}
 
@@ -138,12 +141,12 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		}
 
 		public void insert(Type item) {
-			if ((this.data.compareTo(item) > 0)) {
+			if ((this.data.compareTo(item) < 0)) {
 				if (rightChild == null) {
 					rightChild = new BinaryNode(item);
 				}
 				rightChild.insert(item);
-			} else if ((this.data.compareTo(item) < 0)) {
+			} else if ((this.data.compareTo(item) > 0)) {
 				if (leftChild == null) {
 					leftChild = new BinaryNode(item);
 				}
@@ -177,7 +180,9 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		 */
 		public void setLeftChild(BinaryNode leftChild) {
 			this.leftChild = leftChild;
-			rightChild.setPrevious(this);
+			if (leftChild != null) {
+				leftChild.setPrevious(this);
+			}
 		}
 
 		/**
@@ -196,7 +201,9 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		 */
 		public void setRightChild(BinaryNode rightChild) {
 			this.rightChild = rightChild;
-			rightChild.setPrevious(this);
+			if (leftChild != null) {
+				rightChild.setPrevious(this);
+			}
 		}
 
 		/**
@@ -222,7 +229,7 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			if (this.rightChild == null) {
 				return this;
 			} else {
-				return rightChild.getLeftmostNode();
+				return rightChild.getRightmostNode();
 			}
 		}
 
@@ -253,7 +260,7 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		 */
 		public int height() {
 			if (this.rightChild == null && this.leftChild == null) {
-				return 1;
+				return 0;
 			} else {
 				if (rightChild == null) {
 					return 1 + leftChild.height();
