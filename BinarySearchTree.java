@@ -1,12 +1,12 @@
 package assign08;
+
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-public class BinarySearchTree<Type extends Comparable<? super Type>> implements SortedSet<Type>{
+public class BinarySearchTree<Type extends Comparable<? super Type>> implements SortedSet<Type> {
 	BinaryNode root = null;
-	
-	
+	private int size = 0;
 
 	@Override
 	public Iterator<Type> iterator() {
@@ -18,23 +18,28 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 	public boolean add(Type item) {
 		if (root == null) {
 			root = new BinaryNode(item);
-			
+			size++;
+			return false;
 		}
-		return false;
+		if (root.contains(item)) {
+			return false;
+		}
+		root.insert(item);
+		size++;
+		return true;
 	}
-
-
 
 	@Override
 	public void addAll(Collection<? extends Type> items) {
-		// TODO Auto-generated method stub
-		
+		for (Type item : items) {
+			this.add(item);
+		}
+
 	}
 
 	@Override
 	public boolean contains(Type item) {
-		// TODO Auto-generated method stub
-		return false;
+		return root.contains(item);
 	}
 
 	@Override
@@ -45,34 +50,30 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 
 	@Override
 	public Type first() throws NoSuchElementException {
-		// TODO Auto-generated method stub
-		return null;
+		return root.getLeftmostNode().getData();
 	}
 
 	@Override
 	public Type last() throws NoSuchElementException {
-		// TODO Auto-generated method stub
-		return null;
+
+		return root.getRightmostNode().getData();
 	}
 
 	@Override
 	public int size() {
-		// TODO Auto-generated method stub
-		return 0;
+		return size;
 	}
 
 	@Override
 	public boolean isEmpty() {
-		// TODO Auto-generated method stub
-		return false;
+		return root == null;
 	}
 
 	@Override
 	public void clear() {
-		// TODO Auto-generated method stub
-		
+		root = null;
 	}
-	
+
 	private class BinaryNode {
 
 		private Type data;
@@ -80,14 +81,14 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		private BinaryNode leftChild;
 
 		private BinaryNode rightChild;
-		
+
 		private BinaryNode previous;
 
 		/**
 		 * Creates a new binary node, given references to children.
 		 * 
-		 * @param data - data to be housed in this node
-		 * @param leftChild - reference to this node's left child
+		 * @param data       - data to be housed in this node
+		 * @param leftChild  - reference to this node's left child
 		 * @param rightChild - reference to this node's right child
 		 */
 		public BinaryNode(Type data, BinaryNode leftChild, BinaryNode rightChild) {
@@ -95,15 +96,29 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			this.leftChild = leftChild;
 			this.rightChild = rightChild;
 		}
-		
+
 		public void setPrevious(BinaryNode previousNode) {
 			this.previous = previousNode;
 		}
-		
+
 		public BinaryNode getPrevious() {
 			return this.previous;
 		}
-		
+
+		public boolean contains(Type item) {
+			if (this.data.equals(item)) {
+				return true;
+			} else if (leftChild != null && rightChild != null) {
+				return leftChild.contains(item) || rightChild.contains(item);
+			} else if (leftChild != null) {
+				return leftChild.contains(item);
+			} else if (rightChild != null) {
+				return rightChild.contains(item);
+			}
+			return false;
+
+		}
+
 		/**
 		 * Creates a new binary node, with null references to children.
 		 * 
@@ -120,6 +135,21 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		 */
 		public Type getData() {
 			return data;
+		}
+
+		public void insert(Type item) {
+			if ((this.data.compareTo(item) > 0)) {
+				if (rightChild == null) {
+					rightChild = new BinaryNode(item);
+				}
+				rightChild.insert(item);
+			} else if ((this.data.compareTo(item) < 0)) {
+				if (leftChild == null) {
+					leftChild = new BinaryNode(item);
+				}
+				leftChild.insert(item);
+			}
+
 		}
 
 		/**
@@ -177,8 +207,7 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		public BinaryNode getLeftmostNode() {
 			if (this.leftChild == null) {
 				return this;
-			}
-			else {
+			} else {
 				return leftChild.getLeftmostNode();
 			}
 		}
@@ -186,65 +215,56 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		/**
 		 * Getter for the rightmost node in the binary tree rooted at this node.
 		 *
-		 * @return reference to the rightmost node in the binary tree rooted at this node
+		 * @return reference to the rightmost node in the binary tree rooted at this
+		 *         node
 		 */
 		public BinaryNode getRightmostNode() {
 			if (this.rightChild == null) {
 				return this;
-			}
-			else {
+			} else {
 				return rightChild.getLeftmostNode();
 			}
 		}
-		
-		/**
-		 * 
-		 
+
 		public void remove() {
 			if (rightChild == null && leftChild == null) {
 				if (this.equals(previous.rightChild)) {
 					previous.setRightChild(null);
-				}
-				else {
+				} else {
 					previous.setLeftChild(null);
 				}
-			}
-			else {
+			} else {
 				BinaryNode successor;
 				successor = this.rightChild.getLeftmostNode();
 				if (this.equals(previous.rightChild)) {
 					previous.setRightChild(successor);
-				}
-				else {
+				} else {
 					previous.setLeftChild(successor);
 				}
 			}
 		}
-		*/
 
 		/**
-		 * Determines the height of the binary tree rooted at this node.
-		 * The height of a tree is the length of the longest path to a leaf
-		 * node. A tree with a single node is considered to have a height of zero.
+		 * Determines the height of the binary tree rooted at this node. The height of a
+		 * tree is the length of the longest path to a leaf node. A tree with a single
+		 * node is considered to have a height of zero.
 		 * 
 		 * @return the height of the binary tree rooted at this node
 		 */
 		public int height() {
 			if (this.rightChild == null && this.leftChild == null) {
 				return 1;
-			}
-			else {
-				if (rightChild == null){
+			} else {
+				if (rightChild == null) {
 					return 1 + leftChild.height();
 				}
 				if (leftChild == null || rightChild.height() > leftChild.height()) {
 					return 1 + rightChild.height();
-				}
-				else { 
+				} else {
 					return 1 + leftChild.height();
 				}
 			}
 		}
 	}
-	
+
 }
