@@ -51,7 +51,7 @@ public class SpellChecker {
 	 * @param word - the String to be added to the dictionary
 	 */
 	public void addToDictionary(String word) {
-		// TODO: FILL IN
+		dictionary.add(word);
 	}
 
 	/**
@@ -65,10 +65,14 @@ public class SpellChecker {
 	public List<String> spellCheck(File documentFile) {
 
 		List<String> wordsToCheck = readFromFile(documentFile);
-
-		// TODO: FILL IN -- do not return null
-
-		return null;
+		ArrayList<String> badWords = new ArrayList<String>();
+		for (String word : wordsToCheck) {
+			if (!dictionary.contains(word)) {
+				badWords.add(word);
+			}
+		}
+		return badWords;
+		
 	}
 
 	/**
@@ -77,7 +81,7 @@ public class SpellChecker {
 	 * @param words - the List of Strings to be added to the dictionary
 	 */
 	private void buildDictionary(List<String> words) {
-		// TODO: FILL IN
+		this.dictionary.addAll(words);
 	}
 
 	/**

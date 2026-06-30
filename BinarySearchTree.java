@@ -111,11 +111,11 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		public boolean contains(Type item) {
 			if (this.data.equals(item)) {
 				return true;
-			} else if (leftChild != null && rightChild != null) {
-				return leftChild.contains(item) || rightChild.contains(item);
-			} else if (leftChild != null) {
+			} 
+			else if (this.data.compareTo(item) > 0 && leftChild != null) {
 				return leftChild.contains(item);
-			} else if (rightChild != null) {
+			}
+			else if (this.data.compareTo(item) < 0 && rightChild != null) {
 				return rightChild.contains(item);
 			}
 			return false;
@@ -248,6 +248,12 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 				} else {
 					previous.setLeftChild(successor);
 				}
+				if (successor.rightChild != null) {
+					successor.previous.leftChild = successor.rightChild;	
+				}
+				successor.leftChild = this.leftChild;
+				successor.rightChild = this.rightChild;
+				
 			}
 		}
 
