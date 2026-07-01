@@ -46,8 +46,13 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 
 	@Override
 	public boolean remove(Type item) {
-		// TODO Auto-generated method stub
-		return false;
+		if (root == null) {
+			return false;
+		}
+		else {
+			return root.remove(item);
+		}
+
 	}
 
 	@Override
@@ -256,6 +261,30 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 				successor.rightChild = this.rightChild;
 
 			}
+
+		}
+
+		private boolean remove(Type item) {
+			if (this.data.compareTo(item) == 0) {
+				this.remove();
+				return true;
+			} else if ((this.data.compareTo(item) < 0)) {
+				if (rightChild != null) {
+					return rightChild.remove(item);
+				}
+				else {
+					return false;
+				}
+			} else if ((this.data.compareTo(item) > 0)) {
+				if (leftChild != null) {
+					return leftChild.remove(item);
+					
+				}
+				else {
+					return false;
+				}
+			}
+			return false;
 		}
 
 		/**
