@@ -323,7 +323,9 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 				current.remove();
 				canRemove = false;
 			}
-			throw new IllegalStateException("cannot remove item");
+			if (!canRemove) {
+				throw new IllegalStateException("cannot remove item");
+			}
 		}
 
 	}
