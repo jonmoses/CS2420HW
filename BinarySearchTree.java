@@ -291,13 +291,11 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		BinaryNode current = null;
 
 		public BSTIterator() {
-
 			if (root != null) {
 				next = root.getLeftmostNode();
 			} else {
 				next = null;
 			}
-
 		}
 
 		@Override
