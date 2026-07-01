@@ -202,7 +202,7 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		 */
 		public void setRightChild(BinaryNode rightChild) {
 			this.rightChild = rightChild;
-			if (leftChild != null) {
+			if (rightChild != null) {
 				rightChild.setPrevious(this);
 			}
 		}
@@ -286,46 +286,55 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 	 * Custom iterator for going through a BST
 	 */
 	private class BSTIterator implements Iterator<Type> {
-		BinaryNode next = root.getLeftmostNode();
+		BinaryNode next;
 		boolean canRemove = false;
 		BinaryNode current = null;
+
+		public BSTIterator() {
+
+			if (root != null) {
+				next = root.getLeftmostNode();
+			} else {
+				next = null;
+			}
+
+		}
 
 		@Override
 		public boolean hasNext() {
 			return next != null;
 		}
 
+		@Override
 		public Type next() {
 			if (!hasNext()) {
-				throw new NoSuchElementException("there aren't more elements");
+				throw new NoSuchElementException("There aren't more elements");
 			}
 			current = next;
-			if (current.rightChild != null) {
-				next = current.rightChild.getLeftmostNode();
-			} else if (current.rightChild == null && current.previous.leftChild.equals(current)) {
-				next = current.previous;
+			Type data = current.getData();
+
+			if (current.getRightChild() != null) {
+				next = current.getRightChild().getLeftmostNode();
 			} else {
-				BinaryNode temp = current.previous;
-				while (!temp.previous.leftChild.equals(temp)) {
-					if (temp.previous == null) {
-						next = null;
-					}
-					temp = temp.previous;
+				BinaryNode temp = current.getPrevious();
+				while (temp != null && current == temp.getRightChild()) {
+					current = temp;
+					temp = temp.getPrevious();
 				}
 				next = temp;
 			}
+
 			canRemove = true;
-			return current.getData();
+			return data;
 		}
 
 		public void remove() {
-			if (canRemove) {
-				current.remove();
-				canRemove = false;
-			}
 			if (!canRemove) {
-				throw new IllegalStateException("cannot remove item");
+				throw new IllegalStateException("Cannot remove item");
 			}
+			current.remove();
+			size--;
+			canRemove = false;
 		}
 
 	}
