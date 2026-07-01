@@ -141,11 +141,15 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			if ((this.data.compareTo(item) < 0)) {
 				if (rightChild == null) {
 					rightChild = new BinaryNode(item);
+					rightChild.setPrevious(this);
+
 				}
 				rightChild.insert(item);
 			} else if ((this.data.compareTo(item) > 0)) {
 				if (leftChild == null) {
 					leftChild = new BinaryNode(item);
+					leftChild.setPrevious(this);
+
 				}
 				leftChild.insert(item);
 			}
@@ -291,7 +295,6 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			return next != null;
 		}
 
-		@Override
 		public Type next() {
 			if (!hasNext()) {
 				throw new NoSuchElementException("there aren't more elements");
@@ -304,6 +307,9 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			} else {
 				BinaryNode temp = current.previous;
 				while (!temp.previous.leftChild.equals(temp)) {
+					if (temp.previous == null) {
+						next = null;
+					}
 					temp = temp.previous;
 				}
 				next = temp;
