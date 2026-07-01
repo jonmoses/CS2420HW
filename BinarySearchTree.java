@@ -49,14 +49,19 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		if (root == null) {
 			return false;
 		}
-		else {
-			return root.remove(item);
-		}
 
+		boolean removed = root.remove(item);
+		if (removed) {
+			size--;
+		}
+		return removed;
 	}
 
 	@Override
 	public Type first() throws NoSuchElementException {
+		if (root == null) {
+			throw new NoSuchElementException();
+		}
 		return root.getLeftmostNode().getData();
 	}
 
@@ -240,26 +245,33 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		}
 
 		public void remove() {
-			if (rightChild == null && leftChild == null) {
-				if (this.equals(previous.rightChild)) {
-					previous.setRightChild(null);
-				} else {
-					previous.setLeftChild(null);
+			if (leftChild == null || rightChild == null) {
+				BinaryNode replacement = leftChild;
+				if (replacement == null) {
+					replacement = rightChild;
 				}
+
+				if (this == root) {
+					root = replacement;
+					if (root != null) {
+						root.setPrevious(null);
+					}
+					return;
+				}
+
+				if (this.equals(previous.getRightChild())) {
+					previous.setRightChild(replacement);
+				} else {
+					previous.setLeftChild(replacement);
+				}
+
 			} else {
 				BinaryNode successor;
 				successor = this.rightChild.getLeftmostNode();
-				if (this.equals(previous.rightChild)) {
-					previous.setRightChild(successor);
-				} else {
-					previous.setLeftChild(successor);
-				}
-				if (successor.rightChild != null) {
-					successor.previous.leftChild = successor.rightChild;
-				}
-				successor.leftChild = this.leftChild;
-				successor.rightChild = this.rightChild;
 
+				this.data = successor.getData();
+
+				successor.remove();
 			}
 
 		}
@@ -271,16 +283,14 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			} else if ((this.data.compareTo(item) < 0)) {
 				if (rightChild != null) {
 					return rightChild.remove(item);
-				}
-				else {
+				} else {
 					return false;
 				}
 			} else if ((this.data.compareTo(item) > 0)) {
 				if (leftChild != null) {
 					return leftChild.remove(item);
-					
-				}
-				else {
+
+				} else {
 					return false;
 				}
 			}
