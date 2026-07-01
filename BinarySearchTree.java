@@ -284,19 +284,36 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 	}
 	
 	private class BSTIterator implements Iterator<Type> {
-		BinaryNode next = root;
+		BinaryNode next = root.getLeftmostNode();
 		boolean canRemove = false;
+		BinaryNode current = null;
 		
 		@Override
 		public boolean hasNext() {
-			if ()
-			return false;
+			return next != null;
 		}
 
 		@Override
 		public Type next() {
-			// TODO Auto-generated method stub
-			return null;
+			if (!hasNext()) {
+				throw new NoSuchElementException();
+			}
+			current = next;
+			if (current.rightChild != null) {
+				next = current.rightChild.getLeftmostNode();
+			}
+			else if (current.rightChild == null && current.previous.leftChild.equals(current)) {
+				next = current.previous;
+			}
+			else {
+				BinaryNode temp = current.previous;
+				while (!temp.previous.leftChild.equals(temp)) {
+					temp = temp.previous;
+				}
+				next = temp;
+			}
+			canRemove = true;
+			return current.getData();
 		}
 		
 		public void remove() {
