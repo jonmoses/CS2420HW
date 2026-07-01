@@ -10,8 +10,7 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 
 	@Override
 	public Iterator<Type> iterator() {
-		// TODO Auto-generated method stub
-		return null;
+		return new BSTIterator();
 	}
 
 	@Override
@@ -111,11 +110,9 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		public boolean contains(Type item) {
 			if (this.data.equals(item)) {
 				return true;
-			} 
-			else if (this.data.compareTo(item) > 0 && leftChild != null) {
+			} else if (this.data.compareTo(item) > 0 && leftChild != null) {
 				return leftChild.contains(item);
-			}
-			else if (this.data.compareTo(item) < 0 && rightChild != null) {
+			} else if (this.data.compareTo(item) < 0 && rightChild != null) {
 				return rightChild.contains(item);
 			}
 			return false;
@@ -249,11 +246,11 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 					previous.setLeftChild(successor);
 				}
 				if (successor.rightChild != null) {
-					successor.previous.leftChild = successor.rightChild;	
+					successor.previous.leftChild = successor.rightChild;
 				}
 				successor.leftChild = this.leftChild;
 				successor.rightChild = this.rightChild;
-				
+
 			}
 		}
 
@@ -278,16 +275,17 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 				}
 			}
 		}
-		
-		
-		
+
 	}
-	
+
+	/*
+	 * Custom iterator for going through a BST
+	 */
 	private class BSTIterator implements Iterator<Type> {
 		BinaryNode next = root.getLeftmostNode();
 		boolean canRemove = false;
 		BinaryNode current = null;
-		
+
 		@Override
 		public boolean hasNext() {
 			return next != null;
@@ -296,16 +294,14 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		@Override
 		public Type next() {
 			if (!hasNext()) {
-				throw new NoSuchElementException();
+				throw new NoSuchElementException("there aren't more elements");
 			}
 			current = next;
 			if (current.rightChild != null) {
 				next = current.rightChild.getLeftmostNode();
-			}
-			else if (current.rightChild == null && current.previous.leftChild.equals(current)) {
+			} else if (current.rightChild == null && current.previous.leftChild.equals(current)) {
 				next = current.previous;
-			}
-			else {
+			} else {
 				BinaryNode temp = current.previous;
 				while (!temp.previous.leftChild.equals(temp)) {
 					temp = temp.previous;
@@ -315,9 +311,13 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			canRemove = true;
 			return current.getData();
 		}
-		
+
 		public void remove() {
-			
+			if (canRemove) {
+				current.remove();
+				canRemove = false;
+			}
+			throw new IllegalStateException("cannot remove item");
 		}
 
 	}
