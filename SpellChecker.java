@@ -10,7 +10,7 @@ import java.util.Scanner;
  * Represents a "dictionary" of strings using a binary search tree and offers
  * methods for spell-checking documents.
  * 
- * @author CS 2420 course staff and ***STUDENT NAME***
+ * @author CS 2420 course staff, Jaron Burton, and Jon Moses
  * @version March 6, 2025
  */
 public class SpellChecker {
@@ -38,7 +38,7 @@ public class SpellChecker {
 	 * Creates dictionary from a file.
 	 * 
 	 * @param dictionaryFile - the File that contains Strings used to build the
-	 *                        dictionary
+	 *                       dictionary
 	 */
 	public SpellChecker(File dictionaryFile) {
 		this();
@@ -55,12 +55,13 @@ public class SpellChecker {
 	}
 
 	/**
-	 * Spell-checks a document against the dictionary.
-	 * Makes a list of words from the document that are not in the dictionary.
+	 * Spell-checks a document against the dictionary. Makes a list of words from
+	 * the document that are not in the dictionary.
 	 * 
 	 * @param documentFile - the File that contains Strings to be looked up in the
-	 *                      dictionary
-	 * @return a List of misspelled words (i.e., words not in the dictionary)
+	 *                     dictionary
+	 * @return a List of misspelled words (i.e., words not in the dictionary /
+	 *         badWords)
 	 */
 	public List<String> spellCheck(File documentFile) {
 
@@ -72,7 +73,7 @@ public class SpellChecker {
 			}
 		}
 		return badWords;
-		
+
 	}
 
 	/**
@@ -86,8 +87,8 @@ public class SpellChecker {
 
 	/**
 	 * Returns a list of the words contained in the specified file. (Note that
-	 * symbols, digits, and spaces are ignored; and all words are converted
-	 * to lower case.)
+	 * symbols, digits, and spaces are ignored; and all words are converted to lower
+	 * case.)
 	 * 
 	 * @param file - the File to be read
 	 * @return a List of the Strings in the input file
@@ -114,14 +115,13 @@ public class SpellChecker {
 
 			while (fileInput.hasNext()) {
 				String s = fileInput.next();
-				if (!s.equals("")) 
+				if (!s.equals(""))
 					words.add(s.toLowerCase());
 			}
-			
+
 			fileInput.close();
 
-		} 
-		catch(FileNotFoundException e) {
+		} catch (FileNotFoundException e) {
 			System.err.println("File " + file + " cannot be found.");
 		}
 

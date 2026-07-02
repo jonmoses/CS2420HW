@@ -4,15 +4,38 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+/**
+ * Represents a Binary Search Tree implementation of the SortedSet interface.
+ * Elements are stored in sorted order according to their natural ordering.
+ * Duplicate elements are not allowed.
+ *
+ * This implementation supports insertion, removal, searching, and in-order
+ * traversal using an iterator.
+ *
+ * @author Jaron Burton & Jon Moses
+ * @version July 2026
+ */
+
 public class BinarySearchTree<Type extends Comparable<? super Type>> implements SortedSet<Type> {
-	BinaryNode root = null;
+	private BinaryNode root = null;
 	private int size = 0;
 
+	/**
+	 * Creates and returns an iterator that traverses the tree in sorted order.
+	 *
+	 * @return an iterator over the elements in ascending order
+	 */
 	@Override
 	public Iterator<Type> iterator() {
 		return new BSTIterator();
 	}
 
+	/**
+	 * Adds the specified item to the tree if it is not already present.
+	 *
+	 * @param item the element to add
+	 * @return true if the item was added, false if it already existed
+	 */
 	@Override
 	public boolean add(Type item) {
 		if (root == null) {
@@ -28,6 +51,11 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		return true;
 	}
 
+	/**
+	 * Adds every element in the specified collection to the tree.
+	 *
+	 * @param items the collection of elements to add
+	 */
 	@Override
 	public void addAll(Collection<? extends Type> items) {
 		for (Type item : items) {
@@ -36,6 +64,12 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 
 	}
 
+	/**
+	 * Determines whether the specified item exists in the tree.
+	 *
+	 * @param item the element to search for
+	 * @return true if the item exists; false otherwise
+	 */
 	@Override
 	public boolean contains(Type item) {
 		if (root == null) {
@@ -44,6 +78,12 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		return root.contains(item);
 	}
 
+	/**
+	 * Removes the specified item from the tree if it exists.
+	 *
+	 * @param item the element to remove
+	 * @return true if the item was removed; false otherwise
+	 */
 	@Override
 	public boolean remove(Type item) {
 		if (root == null) {
@@ -57,6 +97,12 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		return removed;
 	}
 
+	/**
+	 * Returns the smallest element stored in the tree.
+	 *
+	 * @return the minimum element
+	 * @throws NoSuchElementException if the tree is empty
+	 */
 	@Override
 	public Type first() throws NoSuchElementException {
 		if (root == null) {
@@ -65,27 +111,53 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 		return root.getLeftmostNode().getData();
 	}
 
+	/**
+	 * Returns the largest element stored in the tree.
+	 *
+	 * @return the maximum element
+	 * @throws NoSuchElementException if the tree is empty
+	 */
 	@Override
 	public Type last() throws NoSuchElementException {
+		if (root == null)
+			throw new NoSuchElementException();
 
 		return root.getRightmostNode().getData();
 	}
 
+	/**
+	 * Returns the number of elements stored in the tree.
+	 *
+	 * @return the tree size
+	 */
 	@Override
 	public int size() {
 		return size;
 	}
 
+	/**
+	 * Determines whether the tree contains any elements.
+	 *
+	 * @return true if the tree is empty; false otherwise
+	 */
 	@Override
 	public boolean isEmpty() {
-		return root == null;
+		return size == 0;
 	}
 
+	/**
+	 * Removes all elements from the tree.
+	 */
 	@Override
 	public void clear() {
 		root = null;
+		size = 0;
 	}
 
+	/**
+	 * Represents a single node within the binary search tree. Each node stores a
+	 * value, references to its children, and a reference to its parent.
+	 */
 	private class BinaryNode {
 
 		private Type data;
@@ -109,24 +181,47 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			this.rightChild = rightChild;
 		}
 
+		/**
+		 * Sets this node's parent.
+		 *
+		 * @param previousNode the new parent node
+		 */
 		public void setPrevious(BinaryNode previousNode) {
 			this.previous = previousNode;
 		}
 
+		/**
+		 * Returns this node's parent.
+		 *
+		 * @return the parent node
+		 */
 		public BinaryNode getPrevious() {
 			return this.previous;
 		}
 
+		/**
+		 * Determines whether the specified item exists in the subtree rooted at this
+		 * node.
+		 *
+		 * @param item the item to locate
+		 * @return true if the item exists; false otherwise
+		 */
 		public boolean contains(Type item) {
-			if (this.data.equals(item)) {
-				return true;
-			} else if (this.data.compareTo(item) > 0 && leftChild != null) {
-				return leftChild.contains(item);
-			} else if (this.data.compareTo(item) < 0 && rightChild != null) {
-				return rightChild.contains(item);
-			}
-			return false;
+			BinaryNode current = this;
 
+			while (current != null) {
+				int cmp = current.data.compareTo(item);
+
+				if (cmp == 0) {
+					return true;
+				} else if (cmp > 0) {
+					current = current.leftChild;
+				} else {
+					current = current.rightChild;
+				}
+			}
+
+			return false;
 		}
 
 		/**
@@ -147,23 +242,35 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			return data;
 		}
 
+		/**
+		 * Inserts the specified item into the subtree rooted at this node.
+		 *
+		 * @param item the item to insert
+		 */
 		public void insert(Type item) {
-			if ((this.data.compareTo(item) < 0)) {
-				if (rightChild == null) {
-					rightChild = new BinaryNode(item);
-					rightChild.setPrevious(this);
+			BinaryNode current = this;
 
-				}
-				rightChild.insert(item);
-			} else if ((this.data.compareTo(item) > 0)) {
-				if (leftChild == null) {
-					leftChild = new BinaryNode(item);
-					leftChild.setPrevious(this);
+			while (true) {
+				int cmp = current.data.compareTo(item);
 
+				if (cmp > 0) {
+					if (current.leftChild == null) {
+						current.leftChild = new BinaryNode(item);
+						current.leftChild.setPrevious(current);
+						return;
+					}
+					current = current.leftChild;
+				} else if (cmp < 0) {
+					if (current.rightChild == null) {
+						current.rightChild = new BinaryNode(item);
+						current.rightChild.setPrevious(current);
+						return;
+					}
+					current = current.rightChild;
+				} else {
+					return;
 				}
-				leftChild.insert(item);
 			}
-
 		}
 
 		/**
@@ -244,15 +351,19 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			}
 		}
 
+		/**
+		 * Removes this node from the binary search tree while maintaining the binary
+		 * search tree property.
+		 */
 		public void remove() {
 			if (leftChild == null || rightChild == null) {
-				BinaryNode replacement = leftChild;
-				if (replacement == null) {
-					replacement = rightChild;
+				BinaryNode successor = leftChild;
+				if (successor == null) {
+					successor = rightChild;
 				}
 
 				if (this == root) {
-					root = replacement;
+					root = successor;
 					if (root != null) {
 						root.setPrevious(null);
 					}
@@ -260,22 +371,37 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 				}
 
 				if (this.equals(previous.getRightChild())) {
-					previous.setRightChild(replacement);
+					previous.setRightChild(successor);
 				} else {
-					previous.setLeftChild(replacement);
+					previous.setLeftChild(successor);
 				}
 
 			} else {
-				BinaryNode successor;
-				successor = this.rightChild.getLeftmostNode();
+				BinaryNode successor = rightChild.getLeftmostNode();
 
-				this.data = successor.getData();
+				if (successor != rightChild) {
+					successor.getPrevious().setLeftChild(successor.getRightChild());
 
-				successor.remove();
+					successor.setRightChild(rightChild);
+				}
+				successor.setLeftChild(leftChild);
+				if (this == root) {
+					root = successor;
+					successor.setPrevious(null);
+				} else if (previous.getLeftChild() == this) {
+					previous.setLeftChild(successor);
+				} else {
+					previous.setRightChild(successor);
+				}
 			}
-
 		}
 
+		/**
+		 * Removes the specified item from the subtree rooted at this node.
+		 *
+		 * @param item the element to remove
+		 * @return true if the item was removed; false otherwise
+		 */
 		private boolean remove(Type item) {
 			if (this.data.compareTo(item) == 0) {
 				this.remove();
@@ -321,14 +447,18 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 
 	}
 
-	/*
-	 * Custom iterator for going through a BST
+	/**
+	 * An iterator that traverses the binary search tree in ascending (in-order)
+	 * order.
 	 */
 	private class BSTIterator implements Iterator<Type> {
 		BinaryNode next;
 		boolean canRemove = false;
 		BinaryNode current = null;
 
+		/**
+		 * Constructs an iterator beginning at the smallest element in the tree.
+		 */
 		public BSTIterator() {
 			if (root != null) {
 				next = root.getLeftmostNode();
@@ -337,11 +467,22 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			}
 		}
 
+		/**
+		 * Determines whether another element exists.
+		 *
+		 * @return true if another element exists; false otherwise
+		 */
 		@Override
 		public boolean hasNext() {
 			return next != null;
 		}
 
+		/**
+		 * Returns the next element in sorted order.
+		 *
+		 * @return the next element
+		 * @throws NoSuchElementException if no more elements exist
+		 */
 		@Override
 		public Type next() {
 			if (!hasNext()) {
@@ -365,12 +506,26 @@ public class BinarySearchTree<Type extends Comparable<? super Type>> implements 
 			return data;
 		}
 
+		/**
+		 * Removes the most recently returned element from the tree.
+		 *
+		 * @throws IllegalStateException if next() has not been called or remove() has
+		 *                               already been called after the most recent
+		 *                               next()
+		 */
+		@Override
 		public void remove() {
 			if (!canRemove) {
-				throw new IllegalStateException("Cannot remove item");
+				throw new IllegalStateException();
 			}
+
+			BinaryNode successor = next;
+
 			current.remove();
 			size--;
+
+			next = successor;
+
 			canRemove = false;
 		}
 
