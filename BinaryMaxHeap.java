@@ -1,11 +1,11 @@
 package assign10;
 
 import java.util.Comparator;
+import java.util.List;
 import java.util.NoSuchElementException;
 
-import assign06.List;
 
-public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQueue<E> {
+public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 
 	private E[] backingArray;
 	private int size;
@@ -15,7 +15,8 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 	public BinaryMaxHeap() {
 		capacity = 8;
 		size = 0;
-		cmp = (o1, o2) -> o1.compareTo(o2);
+
+		cmp = (o1, o2) -> ((Comparable<? super E>) o1).compareTo(o2);
 		backingArray = (E[]) new Object[capacity];
 	}
 
@@ -30,7 +31,7 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 	public BinaryMaxHeap(List<? extends E> list) {
 		capacity = 8;
 		size = 0;
-		cmp = (o1, o2) -> o1.compareTo(o2);
+		cmp = (o1, o2) -> ((Comparable<E>) o1).compareTo(o2);
 		backingArray = (E[]) new Object[capacity];
 		buildMaxHeap(list);
 
@@ -100,7 +101,6 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 				return;
 			}
 		}
-
 	}
 
 	private int smallerChild(int index) {
