@@ -32,6 +32,7 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 		size = 0;
 		cmp = (o1, o2) -> o1.compareTo(o2);
 		backingArray = (E[]) new Object[capacity];
+		buildMaxHeap(list);
 
 	}
 
@@ -40,9 +41,11 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 		size = 0;
 		this.cmp = cmp;
 		backingArray = (E[]) new Object[capacity];
+		buildMaxHeap(list);
 	}
 
-	private void buildHeap(List list) {
+	private void buildMaxHeap(List list) {
+		size = list.size();
 		fillBackingArray(list);
 		for (int i = size / 2; i >= 1; i--) {
 			percolateDown(i);
@@ -75,10 +78,11 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 	}
 
 	private void percolateUp(int index) {
-		if (index == 1) {
-			return;
-		}
+
 		while (cmp.compare(backingArray[index], backingArray[Math.floorDiv(index, 2)]) > 0) {
+			if (index == 1) {
+				return;
+			}
 			swap(index, index / 2);
 			index = Math.floorDiv(index, 2);
 		}
@@ -100,7 +104,7 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 	}
 
 	private int smallerChild(int index) {
-		if (cmp.compare(backingArray[index * 2], backingArray[(index * 2) + 1]) < 0) {
+		if (cmp.compare(backingArray[index * 2], backingArray[(index * 2) + 1]) > 0) {
 			return index * 2;
 
 		}
@@ -127,7 +131,7 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 		E temp = peek();
 
 		remove();
-		return null;
+		return temp;
 	}
 
 	private void remove() {
