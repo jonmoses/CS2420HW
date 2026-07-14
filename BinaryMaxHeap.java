@@ -7,10 +7,10 @@ import assign06.List;
 
 public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQueue<E> {
 
-	E[] backingArray;
-	int size;
-	int capacity;
-	Comparator<? super E> cmp;
+	private E[] backingArray;
+	private int size;
+	private int capacity;
+	private Comparator<? super E> cmp;
 
 	public BinaryMaxHeap() {
 		capacity = 8;
@@ -20,14 +20,43 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 	}
 
 	public BinaryMaxHeap(Comparator<? super E> cmp) {
+		capacity = 8;
+		size = 0;
+		this.cmp = cmp;
+		backingArray = (E[]) new Object[capacity];
 
 	}
 
 	public BinaryMaxHeap(List<? extends E> list) {
+		capacity = 8;
+		size = 0;
+		cmp = (o1, o2) -> o1.compareTo(o2);
+		backingArray = (E[]) new Object[capacity];
 
 	}
 
 	public BinaryMaxHeap(List<? extends E> list, Comparator<? super E> cmp) {
+		capacity = 8;
+		size = 0;
+		this.cmp = cmp;
+		backingArray = (E[]) new Object[capacity];
+	}
+
+	private void buildHeap(List list) {
+		fillBackingArray(list);
+		for (int i = size / 2; i >= 1; i--) {
+			percolateDown(i);
+		}
+	}
+
+	private void fillBackingArray(List<E> list) {
+
+		E[] newBackingArray = (E[]) new Object[capacity];
+		for (int i = 1; i <= list.size(); i++) {
+			newBackingArray[i] = list.get(i);
+		}
+		backingArray = newBackingArray;
+
 	}
 
 	@Override
@@ -40,13 +69,43 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 			}
 			backingArray = newBackingArray;
 		}
-		backingArray[size++] = item;
+		size++;
+		backingArray[size] = item;
+		percolateUp(size);
 	}
 
 	private void percolateUp(int index) {
-		if (comparable) {
-			while (backingArray[index].compareTo)
+		if (index == 1) {
+			return;
 		}
+		while (cmp.compare(backingArray[index], backingArray[Math.floorDiv(index, 2)]) > 0) {
+			swap(index, index / 2);
+			index = Math.floorDiv(index, 2);
+		}
+
+	}
+
+	private void percolateDown(int index) {
+
+		while (cmp.compare(backingArray[index], backingArray[index * 2]) < 0
+				|| cmp.compare(backingArray[index], backingArray[(index * 2) + 1]) < 0) {
+
+			swap(index, smallerChild(index));
+			index = smallerChild(index);
+			if (index * 2 > capacity) {
+				return;
+			}
+		}
+
+	}
+
+	private int smallerChild(int index) {
+		if (cmp.compare(backingArray[index * 2], backingArray[(index * 2) + 1]) < 0) {
+			return index * 2;
+
+		}
+		return (index * 2) + 1;
+
 	}
 
 	private void swap(int index1, int index2) {
@@ -57,38 +116,50 @@ public class BinaryMaxHeap<E extends Comparable<? super E>> implements PriorityQ
 
 	@Override
 	public E peek() throws NoSuchElementException {
-		// TODO Auto-generated method stub
-		return null;
+		if (size == 0) {
+			throw new NoSuchElementException();
+		}
+		return backingArray[1];
 	}
 
 	@Override
 	public E extract() throws NoSuchElementException {
-		// TODO Auto-generated method stub
+		E temp = peek();
+
+		remove();
 		return null;
+	}
+
+	private void remove() {
+		backingArray[1] = backingArray[size];
+		size--;
+		percolateDown(1);
 	}
 
 	@Override
 	public int size() {
-		// TODO Auto-generated method stub
-		return 0;
+		return size;
 	}
 
 	@Override
 	public boolean isEmpty() {
-		// TODO Auto-generated method stub
-		return false;
+		return size == 0;
 	}
 
 	@Override
 	public void clear() {
-		// TODO Auto-generated method stub
-
+		size = 0;
+		capacity = 8;
+		backingArray = (E[]) new Object[capacity];
 	}
 
 	@Override
 	public Object[] toArray() {
-		// TODO Auto-generated method stub
-		return null;
+		E[] returnArray = (E[]) new Object[size];
+		for (int i = 0; i < size; i++) {
+			returnArray[i] = backingArray[i + 1];
+		}
+		return returnArray;
 	}
 
 }
