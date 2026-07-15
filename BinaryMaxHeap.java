@@ -4,7 +4,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-
 public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 
 	private E[] backingArray;
@@ -15,7 +14,6 @@ public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 	public BinaryMaxHeap() {
 		capacity = 8;
 		size = 0;
-
 		cmp = (o1, o2) -> ((Comparable<? super E>) o1).compareTo(o2);
 		backingArray = (E[]) new Object[capacity];
 	}
@@ -25,16 +23,14 @@ public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 		size = 0;
 		this.cmp = cmp;
 		backingArray = (E[]) new Object[capacity];
-
 	}
 
 	public BinaryMaxHeap(List<? extends E> list) {
 		capacity = 8;
 		size = 0;
-		cmp = (o1, o2) -> ((Comparable<E>) o1).compareTo(o2);
+		cmp = (o1, o2) -> ((Comparable<? super E>) o1).compareTo(o2);
 		backingArray = (E[]) new Object[capacity];
 		buildMaxHeap(list);
-
 	}
 
 	public BinaryMaxHeap(List<? extends E> list, Comparator<? super E> cmp) {
@@ -45,7 +41,7 @@ public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 		buildMaxHeap(list);
 	}
 
-	private void buildMaxHeap(List list) {
+	private void buildMaxHeap(List<? extends E> list) {
 		size = list.size();
 		fillBackingArray(list);
 		for (int i = size / 2; i >= 1; i--) {
@@ -53,19 +49,20 @@ public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 		}
 	}
 
-	private void fillBackingArray(List<E> list) {
-
-		E[] newBackingArray = (E[]) new Object[capacity];
-		for (int i = 1; i <= list.size(); i++) {
-			newBackingArray[i] = list.get(i);
+	private void fillBackingArray(List<? extends E> list) {
+		while (capacity <= list.size()) {
+			capacity *= 2;
 		}
-		backingArray = newBackingArray;
 
+		backingArray = (E[]) new Object[capacity];
+		for (int i = 1; i <= list.size(); i++) {
+			backingArray[i] = list.get(i - 1);
+		}
 	}
 
 	@Override
 	public void add(E item) {
-		if (size == capacity - 1) {
+		if (size >= capacity - 1) {
 			capacity *= 2;
 			E[] newBackingArray = (E[]) new Object[capacity];
 			for (int i = 1; i <= size; i++) {
@@ -79,37 +76,37 @@ public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 	}
 
 	private void percolateUp(int index) {
-
-		while (cmp.compare(backingArray[index], backingArray[Math.floorDiv(index, 2)]) > 0) {
-			if (index == 1) {
-				return;
-			}
+		while (index > 1 && cmp.compare(backingArray[index], backingArray[index / 2]) > 0) {
 			swap(index, index / 2);
-			index = Math.floorDiv(index, 2);
+			index = index / 2;
 		}
-
 	}
 
 	private void percolateDown(int index) {
+		while (index * 2 <= size) {
+			int largerChildIdx = largerChild(index);
 
-		while (cmp.compare(backingArray[index], backingArray[index * 2]) < 0
-				|| cmp.compare(backingArray[index], backingArray[(index * 2) + 1]) < 0) {
-
-			swap(index, smallerChild(index));
-			index = smallerChild(index);
-			if (index * 2 > capacity) {
-				return;
+			if (cmp.compare(backingArray[index], backingArray[largerChildIdx]) >= 0) {
+				break;
 			}
+
+			swap(index, largerChildIdx);
+			index = largerChildIdx;
 		}
 	}
 
-	private int smallerChild(int index) {
-		if (cmp.compare(backingArray[index * 2], backingArray[(index * 2) + 1]) > 0) {
-			return index * 2;
+	private int largerChild(int index) {
+		int left = index * 2;
+		int right = left + 1;
 
+		if (right > size) {
+			return left;
 		}
-		return (index * 2) + 1;
 
+		if (cmp.compare(backingArray[left], backingArray[right]) > 0) {
+			return left;
+		}
+		return right;
 	}
 
 	private void swap(int index1, int index2) {
@@ -129,15 +126,20 @@ public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 	@Override
 	public E extract() throws NoSuchElementException {
 		E temp = peek();
-
 		remove();
 		return temp;
 	}
 
 	private void remove() {
+		if (size == 0) {
+			return;
+		}
 		backingArray[1] = backingArray[size];
+		backingArray[size] = null;
 		size--;
-		percolateDown(1);
+		if (size > 0) {
+			percolateDown(1);
+		}
 	}
 
 	@Override
@@ -165,5 +167,4 @@ public class BinaryMaxHeap<E> implements PriorityQueue<E> {
 		}
 		return returnArray;
 	}
-
 }
