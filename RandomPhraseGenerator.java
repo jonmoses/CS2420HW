@@ -9,7 +9,9 @@ import java.util.Stack;
 
 public class RandomPhraseGenerator {
 	private HashMap<String, ArrayList<String>> nonterminalHashMap;
-	Stack<String> phraseStack;
+	private Stack<String> phraseStack;
+	private int rand = 0;
+	private static final int[] LIST_OF_PRIMES = { 2, 3, 5, 7, 11, 13, 17 };
 
 	public RandomPhraseGenerator(String filename) {
 		Stack phraseStack = new Stack<String>();
@@ -90,8 +92,7 @@ public class RandomPhraseGenerator {
 
 	private String generatePhrase() {
 		phraseStack = new Stack<String>();
-		String constructedSentence = "";
-		Random rand = new Random();
+		StringBuilder constructedSentence = new StringBuilder();
 
 		phraseStack.push("<start>");
 
@@ -99,17 +100,16 @@ public class RandomPhraseGenerator {
 			String nextToken = phraseStack.pop();
 			if (nextToken.charAt(0) == '<') {
 				ArrayList<String> options = nonterminalHashMap.get(nextToken);
-				int randomInt = rand.nextInt(options.size());
 
-				String randOption = options.get(randomInt);
+				String randOption = options.get((LIST_OF_PRIMES[rand++ % 7]) % options.size());
 				parseMapValue(randOption);
 
 			} else {
-				constructedSentence = nextToken + constructedSentence;
+				constructedSentence.insert(0, nextToken);
 			}
 
 		}
-		return constructedSentence;
+		return constructedSentence.toString();
 	}
 
 	public static void main(String[] args) {
