@@ -32,7 +32,7 @@ public class RandomPhraseGenerator {
 
 			}
 		} catch (Exception e) {
-			System.out.println("hey");
+			System.out.println("file not found");
 		}
 
 	}
