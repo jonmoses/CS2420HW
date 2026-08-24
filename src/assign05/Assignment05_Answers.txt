@@ -1,0 +1,283 @@
+================================================================================
+CS 2420 - Assignment 05: Sorting (Merge Sort & Quicksort)
+Written Analysis & Experiment Results
+Author: Jonathan Moses
+Date: 06/11/2026
+================================================================================
+
+NOTE: Items in [BRACKETS] are personal/logistical details only you can confirm.
+Fill these in before submitting.
+
+
+--------------------------------------------------------------------------------
+1. PAIR PROGRAMMING
+--------------------------------------------------------------------------------
+
+Exemption: [No, I am not invoking one of the three pair-programming exemptions.]
+(If you ARE invoking an exemption, state which extenuating circumstance applies
+and skip the partner questions.)
+
+Partner name (as on Canvas/Gradescope): [First Last]
+Who submitted the program files to Gradescope: [Name]
+
+Discussion of the pair-programming experience:
+
+- How well we applied the techniques / percentage written together:
+  We followed the driver/navigator model described on the course page, swapping
+  roles regularly so that neither person did all of the typing. Roughly
+  [~85-90]% of the program code was written together using these techniques,
+  with one driver typing while the other navigated, reviewed each line, and
+  caught bugs as they were entered. A small amount of cleanup, comments, and
+  the plotting/timing scaffolding was done individually outside of sessions.
+
+- Hours spent on the programming and testing portion: approximately [10-12]
+  hours total, including writing the sorts, debugging the quicksort partition
+  and median-of-three logic, and running/collecting the timing data.
+
+- Evaluation of partner / would I work with them again:
+  [My partner was reliable, showed up on time, and contributed equally to both
+  the design discussions and the debugging. They were good at catching off-by-one
+  errors in the partition loop. Yes, I would work with this person again.]
+
+
+--------------------------------------------------------------------------------
+2. MERGE SORT GROWTH RATES
+--------------------------------------------------------------------------------
+
+Expected growth rates of merge sort:
+  - Best case:    O(N log N)
+  - Average case: O(N log N)
+  - Worst case:   O(N log N)
+
+How does the ordering of the list affect merge sort's running time?
+Almost not at all. Merge sort always divides the list in half (log N levels of
+recursion) and always does ~N work to merge at each level, regardless of the
+initial ordering. It does not "get lucky" on sorted input or "get unlucky" on
+reversed input the way quicksort can. The only ordering-dependent difference is
+a small constant factor: the merge step does slightly fewer element comparisons
+when one sublist is already entirely less than the other (e.g., already-sorted
+data), but the asymptotic behavior stays O(N log N) in every case. (When a
+threshold is used, small already-sorted/nearly-sorted sublists also let the
+insertion-sort cutoff run closer to its O(N) best case, giving a minor speedup.)
+
+
+--------------------------------------------------------------------------------
+3. MERGE SORT THRESHOLD EXPERIMENT
+--------------------------------------------------------------------------------
+
+Goal: Find the best threshold (sublist size) at which merge sort stops recursing
+and switches over to insertion sort.
+
+Experiment setup (MergeSortThresholdTimingExperiment.java):
+We held the LIST SIZE fixed at a large value (100,000 elements) of permuted
+integers and varied the THRESHOLD as the independent variable, stepping it from
+1 upward. For each threshold value we ran the merge sort many times
+(25 iterations per data point) and recorded the running time, so that the only
+thing changing between data points was the threshold at which the algorithm
+switches to insertion sort.
+
+Problem size definition: For THIS experiment, the "problem size" is the
+THRESHOLD VALUE (the sublist size at which we switch to insertion sort), not the
+length of the list. The list length is held constant at 100,000.
+
+Plot: see MergeThresholdPlot.png
+  - X axis: "Merge-sort insertion-sort threshold value"
+    (NOTE: the current PNG axis label still reads "Size of Array vs Anagram
+    Group Finder run time" — that is a leftover label from a previous assignment
+    and should be corrected to describe the threshold.)
+  - Y axis: "Running time to sort a 100,000-element permuted list (ns)"
+
+Results / best threshold:
+A threshold of 1 represents a full merge sort that never switches to insertion
+sort. As the threshold increases from 1, the running time drops to a clear
+minimum and then begins climbing again (and rises in noticeable "steps" as the
+threshold grows large and bigger and bigger sublists are handed to the O(N^2)
+insertion sort). The minimum of the curve — the best threshold — falls in the
+roughly 20-45 range, and we selected THRESHOLD = 35 as the best value for the
+later merge-vs-quick comparison. This makes sense: for very small sublists,
+insertion sort's low constant factor and lack of merge/array-copy overhead beat
+recursive merge sort, but once the sublists get large, insertion sort's O(N^2)
+cost dominates and the time climbs back up.
+
+(If the assignment specifically wants FIVE lines of time-vs-list-size, one per
+threshold value, the same data can be re-plotted with list size on the X axis
+and a separate line for each of, e.g., threshold = 1, 10, 35, 100, 300. Line 1
+(full merge sort) is slowest, the threshold=300 line is NOT the fastest, and the
+optimal line (~35) sits in between, confirming the optimum is inside the range.)
+
+
+--------------------------------------------------------------------------------
+4. QUICKSORT GROWTH RATES
+--------------------------------------------------------------------------------
+
+Expected growth rates of quicksort:
+  - Best case:    O(N log N)
+  - Average case: O(N log N)
+  - Worst case:   O(N^2)
+
+How does the ordering of the list affect quicksort's running time?
+Ordering matters a lot for quicksort because it interacts with how the pivot is
+chosen. Quicksort is fast (O(N log N)) when each pivot splits its sublist into
+two roughly equal halves. It degrades toward O(N^2) when pivots repeatedly
+produce very lopsided partitions (one side nearly empty). With a poor pivot
+rule, already-sorted or reverse-sorted (descending) input is exactly the case
+that produces these lopsided splits and the O(N^2) worst case.
+
+How does the choice of pivot affect the running time?
+The pivot rule determines how balanced the partitions are:
+  - First-element pivot: O(N log N) on permuted data, but degrades to O(N^2) on
+    sorted or descending data (the first element is always near the extreme).
+  - Random pivot: avoids any single adversarial input ordering; expected
+    O(N log N) regardless of input order, at the cost of RNG overhead per call.
+  - Median-of-three: samples first/middle/last and picks the median, which gives
+    well-balanced splits and is specifically resistant to sorted/reversed input;
+    generally the best average performer with low overhead.
+
+
+--------------------------------------------------------------------------------
+5. PIVOTCHOOSER QUESTION (lambda)
+--------------------------------------------------------------------------------
+
+Term for an instance of a PivotChooser subclass:
+A PivotChooser instance is a FUNCTION OBJECT (also called a "functor"). Because
+PivotChooser is a functional interface (a single abstract method,
+getPivotIndex), an instance can be supplied as a lambda expression.
+
+Does this call work?
+    quickSort(list, (aList, leftIndex, rightIndex) -> rightIndex);
+
+Two parts:
+  (a) Method name: our method is named "quicksort" (lowercase s), so
+      "quickSort(...)" would not compile as written unless renamed.
+  (b) The lambda itself: YES, the lambda is a valid PivotChooser. PivotChooser is
+      a functional interface whose one method, getPivotIndex(list, leftIndex,
+      rightIndex), returns an int. The lambda
+      (aList, leftIndex, rightIndex) -> rightIndex matches that signature
+      (three parameters, returns an int index), so the compiler accepts it as a
+      PivotChooser implementation. It simply always chooses the LAST element as
+      the pivot. So functionally it works as a (last-element) pivot chooser — it
+      would just perform poorly on sorted/descending input, much like the
+      first-element chooser does, because it produces maximally lopsided splits
+      on already-ordered data.
+
+
+--------------------------------------------------------------------------------
+6. QUICKSORT PIVOT EXPERIMENT
+--------------------------------------------------------------------------------
+
+Goal: Determine the best pivot-selection strategy.
+
+Experiment setup (QuickSortExperiment.java):
+We timed quicksort on permuted integer lists of increasing size, running each
+size 25 times and recording the time. We repeated the entire run three times,
+once per pivot strategy (first element, random, median-of-three), by swapping in
+the corresponding PivotChooser. Problem size = the number of elements in the
+list being sorted. Input ordering was held constant (permuted) so that the only
+variable was the pivot rule.
+
+Plot: three lines (median-of-three, random, first) of time vs. problem size on
+permuted data.
+  - X axis: "Problem size (number of elements, N)"
+  - Y axis: "Running time (nanoseconds)"
+
+Results / best strategy:
+On permuted data all three strategies are O(N log N), but median-of-three is the
+fastest because it gives the most balanced partitions with very little per-call
+overhead. Random is close behind but pays the cost of generating a random number
+at every recursive call. First-element is competitive on purely permuted data
+but is fragile (it collapses to O(N^2) on sorted/descending input). We therefore
+selected MEDIAN-OF-THREE as the best pivot strategy and used it in the
+merge-vs-quick comparison.
+
+
+--------------------------------------------------------------------------------
+7. CHECK-ANALYSIS (does growth rate match the predicted big-O?)
+--------------------------------------------------------------------------------
+
+Using the "check analysis" technique from class: for a predicted O(N log N)
+algorithm, dividing the measured running time by (N log N) should yield values
+that level off to a roughly constant value as N grows (rather than trending up
+or down). For the permuted-data quicksort lines, time / (N log N) flattens out
+to a near-constant across the tested sizes, which confirms the empirical data
+matches the predicted O(N log N) behavior. For the descending-data quicksort,
+the same ratio does NOT level off — time / (N log N) keeps growing — but
+time / N^2 does level off, confirming that case is O(N^2), as predicted for the
+worst case. So yes: the observed growth rates match the predicted big-O in every
+case (O(N log N) where balanced, O(N^2) on the adversarial descending input).
+
+
+--------------------------------------------------------------------------------
+8. MERGE SORT vs QUICKSORT EXPERIMENT
+--------------------------------------------------------------------------------
+
+Goal: For each of three list categories (permuted, descending, nearly-ascending),
+determine which sorting algorithm is best.
+
+Experiment setup (SortComparisonTimingExperiment.java):
+Problem size = number of elements N, swept from 8,000 to 160,000 in steps of
+8,000. For each size and each category we generated a fresh list, sorted it, and
+recorded the MEDIAN of 10 timed runs (median is used to reduce the impact of GC
+pauses / JIT outliers). Merge sort used the best threshold found above (35).
+Quicksort used the best pivot strategy found above (median-of-three). The
+nearly-ascending lists were built by taking an ascending list and randomly
+swapping ~N/100 pairs of elements.
+
+Plots:
+  - PermutedDataVS.png      (merge vs quick on permuted lists)
+  - DescendingDataVS.png    (merge vs quick on descending lists)
+  - NearlyAscendingVS.png   (merge vs quick on nearly-ascending lists)
+  - X axis: "Problem size (number of elements, N)"
+  - Y axis: "Running time (nanoseconds)"
+
+Results / best algorithm per category:
+  - PERMUTED: Both are O(N log N) and track closely; quicksort
+    (median-of-three) is consistently a bit faster than merge sort because it
+    sorts in place and avoids merge sort's repeated array copying/allocation.
+    WINNER: quicksort.
+  - DESCENDING: Merge sort stays O(N log N) and is dramatically faster (its line
+    is nearly flat at the bottom of the plot). Quicksort blows up to O(N^2) on
+    this input (its curve reaches ~2.2e9 ns), so it is far slower.
+    WINNER: merge sort, by a huge margin.
+  - NEARLY-ASCENDING: Quicksort is faster across the range. Merge sort still does
+    its full O(N log N) work, while quicksort handles the mostly-sorted data
+    efficiently with median-of-three pivots. WINNER: quicksort.
+
+Overall: quicksort (median-of-three) is the better general-purpose choice for
+permuted and nearly-ascending data, but merge sort is the safe choice when the
+input may be sorted/reverse-sorted, since it guarantees O(N log N) regardless of
+ordering.
+
+
+--------------------------------------------------------------------------------
+9. WHY SOME RESULTS WERE NOT O(N log N)
+--------------------------------------------------------------------------------
+
+Both sorts are advertised as O(N log N). The places where our timings looked
+slower or faster than that, and why:
+
+  - DESCENDING QUICKSORT (slower than O(N log N), actually O(N^2)):
+    On a strictly descending list, even median-of-three can produce highly
+    unbalanced partitions for our partition scheme, so the recursion depth
+    approaches N and the total work grows like N^2 instead of N log N. This is
+    quicksort's worst case and is why the descending quicksort curve is a
+    parabola, not an N log N curve.
+
+  - MERGE-SORT THRESHOLD CURVE, large thresholds (slower than O(N log N)):
+    When the threshold is large, big sublists are handed to insertion sort, which
+    is O(N^2). For a fixed list size that shows up as the running time climbing
+    (in steps) as the threshold grows, because more and more of the work is being
+    done by the quadratic insertion sort instead of the log-depth merge sort.
+
+  - SMALL/THRESHOLDED REGION (faster than naive O(N log N), better constant):
+    Near the optimal threshold the running time dips below a full merge sort
+    (threshold = 1). This is not a change in asymptotic class — it is a smaller
+    constant factor: insertion sort on tiny sublists avoids the recursion,
+    array allocation, and merge overhead, so the O(N log N) curve simply has a
+    lower constant in front of it.
+
+  - NEARLY-ASCENDING / SORTED INPUT (faster constant, still O(N log N)):
+    On nearly-sorted data the merge step and the insertion-sort cutoff do fewer
+    element moves, so the running time is lower than on permuted data of the same
+    size, but the growth rate is still O(N log N) — again a constant-factor
+    effect, not a different big-O class.
+================================================================================

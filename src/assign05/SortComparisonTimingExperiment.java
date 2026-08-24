@@ -8,14 +8,14 @@ import java.util.Random;
 
 /**
  *
- * @author Jonathan Moses
+ * @author Jonathan Mosesd
  * @version 06/10/2026
  */
 public class SortComparisonTimingExperiment {
 
     private static final int MERGE_THRESHOLD = 35;
-    private static final int LIST_SIZE_MIN = 5_000;
-    private static final int LIST_SIZE_STEP = 5_000;
+    private static final int LIST_SIZE_MIN = 8_000;
+    private static final int LIST_SIZE_STEP = 8_000;
     private static final int SIZE_COUNT = 20;      
     private static final int ITERATION_COUNT = 10;
 
