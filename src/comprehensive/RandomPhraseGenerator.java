@@ -144,7 +144,7 @@ public class RandomPhraseGenerator {
 	 *
 	 * @return a randomly generated phrase
 	 */
-	private String generatePhrase() {
+	public String generatePhrase() {
 		Stack<String> phraseStack = new Stack<>();
 		StringBuilder constructedSentence = new StringBuilder();
 
