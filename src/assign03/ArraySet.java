@@ -39,6 +39,7 @@ public class ArraySet<E> implements Set<E> {
 	 * 
 	 * @param cmp - the functor that defines the desired order
 	 */
+	@SuppressWarnings({ "unchecked" })
 	public ArraySet(Comparator<? super E> cmp) {
 		this.length = 8;
 		backingArray = (E[]) new Object[length];
@@ -52,6 +53,7 @@ public class ArraySet<E> implements Set<E> {
 	 * 
 	 * @param item - The item to be added to the list.
 	 */
+	@SuppressWarnings({ "unchecked" })
 	@Override
 	public void add(E item) {
 		int index = binarySearch(item);

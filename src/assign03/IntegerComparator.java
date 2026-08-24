@@ -2,6 +2,11 @@ package assign03;
 
 import java.util.Comparator;
 
+
+
+/**
+ * Helper comparator for our test cases. 
+ */
 public class IntegerComparator implements Comparator<Integer> {
 
 	@Override
